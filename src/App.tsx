@@ -1,10 +1,11 @@
-function App() {
+import HeaderLayout from "./layouts/HeaderLayout"
 
-  return (
-    <>
-      <div className="text-center text-amber-600">asda</div>
-    </>
-  )
+function App() {
+    return (
+        <div className='flex flex-col h-lvh gap-20 p-2 bg-background text-fg-primary'>
+            <HeaderLayout />
+        </div>
+    )
 }
 
 export default App
