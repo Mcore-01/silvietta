@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+  
+@font-face {
+  font-family: 'ISOCPEUR';
+  src: url('/fonts/isocpeur.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: white;
+  --slotcard: #EFF6FF;
+  --fg-primary: black;
+  --fg-secondary: rgb(255, 255, 255);
+  --icon: #1c398e;
+  --hover: #93C5FD;
+}
+
+.dark {
+  --background: black;
+  --slotcard: #172333;
+  --fg-primary: white;
+  --fg-secondary: black;
+  --icon: #FFC300;
+  --hover: #526dbd;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-slotcard: var(--slotcard);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-icon: var(--icon);
+  --color-hover: var(--hover);
+}
+
+body {
+  font-family: 'ISOCPEUR', sans-serif;
+  font-weight: 300;
+}
