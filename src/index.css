@@ -12,6 +12,7 @@
 
 :root {
   --background: white;
+  --background-sec: white;
   --slotcard: #EFF6FF;
   --fg-primary: black;
   --fg-secondary: rgb(255, 255, 255);
@@ -21,6 +22,7 @@
 
 .dark {
   --background: #161616;
+  --background-sec: black;
   --slotcard: #172333;
   --fg-primary: white;
   --fg-secondary: black;
@@ -30,6 +32,7 @@
 
 @theme {
   --color-background: var(--background);
+  --color-background-sec: var(--background-sec);
   --color-slotcard: var(--slotcard);
   --color-fg-primary: var(--fg-primary);
   --color-fg-secondary: var(--fg-secondary);
