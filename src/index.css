@@ -20,7 +20,7 @@
 }
 
 .dark {
-  --background: black;
+  --background: #161616;
   --slotcard: #172333;
   --fg-primary: white;
   --fg-secondary: black;
