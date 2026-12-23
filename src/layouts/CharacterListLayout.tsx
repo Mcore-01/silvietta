@@ -17,7 +17,7 @@ function CharacterListLayout(){
     return (
         <section className="flex flex-col gap-1 text-icon">
             <button className="text-center text-5xl bg-background-sec p-2">{character.name}</button>
-            <div className="flex gap-2 bg-background-sec p-2">
+            <div className="grid grid-cols-[6.5fr_3.5fr] gap-2 bg-background-sec p-2">
                 <div className="w-full grid grid-cols-3 gap-2">
                     <AbilityScore ability="Ловкость" score={character.agility} onClick={() => handleClickAbility('agility', character.agility, "Ловкость")}/>
                     <AbilityScore ability="Сила" score={character.strength} onClick={() => handleClickAbility('strength', character.strength, "Сила")}/>
