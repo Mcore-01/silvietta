@@ -43,4 +43,5 @@
 body {
   font-family: 'ISOCPEUR', sans-serif;
   font-weight: 300;
+  background-color: var(--background);
 }
