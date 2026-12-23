@@ -21,6 +21,7 @@
   --fg-title: rgb(255, 255, 255);
   --icon: #1c398e;
   --hover: #93C5FD;
+  --stats-border: #1c398e;
 }
 
 .dark {
@@ -34,6 +35,7 @@
   --fg-title: #FFC300;
   --icon: #FFC300;
   --hover: #526dbd;
+  --stats-border: #161616;
 }
 
 @theme {
@@ -47,6 +49,7 @@
   --color-fg-title: var(--fg-title);
   --color-icon: var(--icon);
   --color-hover: var(--hover);
+  --color-stats-border: var(--stats-border);
 }
 
 body {
