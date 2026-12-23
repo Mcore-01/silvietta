@@ -2,12 +2,8 @@ import { useState } from "react";
 import AbilityScore from "../components/Character/AbilityScore";
 import RoundedInput from "../components/RoundedInput";
 import SplitBar from "../components/SplitBar";
-import type { Character } from "../models/Character"
 import { CharacterData } from "../data/CharacterData";
 
-interface CharacterListLayoutProps {
-    character: Character;
-}
 function CharacterListLayout(){
     const [character, setCharacter] = useState(CharacterData[0])
 
