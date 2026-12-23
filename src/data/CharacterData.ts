@@ -13,7 +13,7 @@ export const CharacterData: Character[] = [
         physique: 12,
         charisma: 13,
         dodge: 2,
-        protectionClass: 2,
+        protectionClass: 4,
         currentHp: 10,
         maxHp: 20,
         temporaryHp: 3,

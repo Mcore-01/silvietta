@@ -1,11 +1,20 @@
+import { useState } from "react";
 import AbilityScore from "../components/Character/AbilityScore";
+import RoundedInput from "../components/RoundedInput";
 import SplitBar from "../components/SplitBar";
 import type { Character } from "../models/Character"
+import { CharacterData } from "../data/CharacterData";
 
 interface CharacterListLayoutProps {
     character: Character;
 }
-function CharacterListLayout({character}: CharacterListLayoutProps){
+function CharacterListLayout(){
+    const [character, setCharacter] = useState(CharacterData[0])
+
+    const handleChangeState = (state: string, value: number) =>{
+        console.log(`${state}, ${value}`)
+        setCharacter(prev => ( {...prev, [state]: value}))
+    }
     const handleClickAbility = (ability: string, value: number, label: string) =>{
         console.log(`${ability}, ${value}, ${label}`)
     }
@@ -25,6 +34,40 @@ function CharacterListLayout({character}: CharacterListLayoutProps){
                     <img src={character.avatar} alt="Изображение персонажа" className="h-full border border-icon mb-2"/>
                     <SplitBar />
                 </button>
+            </div>
+            <div className="grid grid-cols-3 grid-rows-1 gap-1 bg-background-sec p-2">
+                <section className="flex flex-col gap-1">
+                    <h2 className="text-center text-3xl bg-background rounded-tl-lg rounded-tr-lg">Уворот и защита</h2>
+                    <div className="flex gap-2 h-full">
+                        <RoundedInput label={"Уворот"} value={character.dodge} onChange={(changedState) => {handleChangeState("dodge", changedState)}} />
+                        <RoundedInput label={"Класс защиты"} value={character.protectionClass} onChange={(changedState) => {handleChangeState("protectionClass", changedState)}} />
+                    </div>
+                </section>
+                <section className="flex flex-col gap-1">
+                    <h2 className="text-center text-3xl bg-background rounded-tl-lg rounded-tr-lg">Здоровье</h2>
+                    <div className="flex">
+                        <RoundedInput label={"Текущие хиты"} value={character.currentHp} onChange={(changedState) => { handleChangeState("currentHp", changedState) }} />
+                        <div className="w-0.5 bg-icon mt-1 mb-1" />
+                        <div>
+                            <RoundedInput label={"Временные"} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeState("temporaryHp", changedState) }} />
+                            <RoundedInput label={"Макс. Хиты"} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeState("maxHp", changedState) }} />
+                        </div>
+                    </div>
+                </section>
+                <section className="flex gap-1 h-full">
+                    <div className="flex flex-col gap-1">
+                        <h2 className="text-center text-3xl bg-background rounded-tl-lg rounded-tr-lg">Скорость</h2>
+                        <div className="flex h-full">
+                            <RoundedInput value={character.speed} onChange={(changedState) => { handleChangeState("speed", changedState) }} />
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <h2 className="text-center text-3xl bg-background rounded-tl-lg rounded-tr-lg">БМ</h2>
+                        <div className="flex h-full">
+                            <RoundedInput value={character.proficiencyBonus} onChange={(changedState) => { handleChangeState("proficiencyBonus", changedState) }} />
+                        </div>
+                    </div>
+                </section>
             </div>
         </section>
     )
