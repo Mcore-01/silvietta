@@ -42,11 +42,11 @@ function CharacterListLayout(){
                 <section className="flex flex-col gap-1">
                     <h2 className="text-center sm:text-lg md:text-2xl lg:text-3xl bg-background rounded-tl-lg rounded-tr-lg">Здоровье</h2>
                     <div className="flex">
-                        <RoundedInput label={"Текущие хиты"} value={character.currentHp} onChange={(changedState) => { handleChangeState("currentHp", changedState) }} />
+                        <RoundedInput label={"Текущие"} value={character.currentHp} onChange={(changedState) => { handleChangeState("currentHp", changedState) }} />
                         <div className="w-0.5 bg-icon mt-1 mb-1" />
                         <div>
                             <RoundedInput label={"Временные"} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeState("temporaryHp", changedState) }} />
-                            <RoundedInput label={"Макс. Хиты"} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeState("maxHp", changedState) }} />
+                            <RoundedInput label={"Максимум"} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeState("maxHp", changedState) }} />
                         </div>
                     </div>
                 </section>
