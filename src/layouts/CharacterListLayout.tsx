@@ -17,8 +17,8 @@ function CharacterListLayout(){
     return (
         <section className="flex flex-col gap-1 text-icon">
             <button className="text-center text-5xl bg-background-sec p-2">{character.name}</button>
-            <div className="grid grid-cols-[6.5fr_3.5fr] gap-2 bg-background-sec p-2">
-                <div className="w-full grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
+                <div className="w-full grid grid-cols-3 gap-x-5 gap-y-3">
                     <AbilityScore ability="Ловкость" score={character.agility} onClick={() => handleClickAbility('agility', character.agility, "Ловкость")}/>
                     <AbilityScore ability="Сила" score={character.strength} onClick={() => handleClickAbility('strength', character.strength, "Сила")}/>
                     <AbilityScore ability="Интеллект" score={character.intelligence} onClick={() => handleClickAbility('intelligence', character.intelligence, "Интеллект")}/>
@@ -32,7 +32,7 @@ function CharacterListLayout(){
                 </button>
             </div>
             <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-background-sec p-2">
-                <section className="flex flex-col gap-1">
+                <section className="flex flex-col gap-2">
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Уворот и защита</h2>
                     <div className="flex gap-2 h-full">
                         <div className="flex h-full rounded-bl-2xl border border-stats-border overflow-hidden">
@@ -43,7 +43,7 @@ function CharacterListLayout(){
                         </div>
                     </div>
                 </section>
-                <section className="flex flex-col gap-1">
+                <section className="flex flex-col gap-2">
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Здоровье</h2>
                     <div className="flex rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border">
                         <RoundedInput label={"Текущие"} value={character.currentHp} onChange={(changedState) => { handleChangeState("currentHp", changedState) }} />
@@ -54,14 +54,14 @@ function CharacterListLayout(){
                         </div>
                     </div>
                 </section>
-                <section className="flex gap-1 h-full">
-                    <div className="flex flex-col gap-1">
+                <section className="flex gap-2 h-full">
+                    <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Скорость</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border">
                             <RoundedInput value={character.speed} onChange={(changedState) => { handleChangeState("speed", changedState) }} />
                         </div>
                     </div>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">БМ</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border">
                             <RoundedInput value={character.proficiencyBonus} onChange={(changedState) => { handleChangeState("proficiencyBonus", changedState) }} />
