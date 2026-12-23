@@ -11,8 +11,8 @@
 }
 
 :root {
-  --background: white;
-  --background-sec: white;
+  --background: #D9D9D9;
+  --background-sec: rgb(255, 255, 255);
   --slotcard: #EFF6FF;
   --fg-primary: black;
   --fg-secondary: rgb(255, 255, 255);

@@ -1,3 +1,5 @@
+import SplitBar from "../SplitBar";
+
 interface AbilityScoreProps {
     ability: string;
     score: number;
@@ -5,15 +7,14 @@ interface AbilityScoreProps {
 }
 
 function AbilityScore ({ability, score, onClick}: AbilityScoreProps) {
+    const getModifier = (score: number) => Math.floor((score-10) / 2)
     return (
-        <button onClick={() => onClick()} className="text-center text-2xl p-2">
-            <div className="bg-background p-2 rounded-tr-sm rounded-tl-sm">{ability}</div>
-            <div className="border border-icon min-w-35 h-20">{score}</div>
-            <div className="relative overflow-hidden mt-2 min-h-10 flex justify-end">   
-                <div className="absolute h-30 w-2 bg-background-sec -translate-7 rotate-17 border-l border-r border-icon z-10"></div>
-                <div className="absolute h-30 w-5 bg-background-sec -translate-y-1 rotate-17 border-l border-r border-icon z-10"></div>
-                <div className="absolute border border-icon min-h-10 w-full z-0"></div> 
+        <button onClick={() => onClick()} className="flex flex-col justify-between text-center text-2xl overflow-hidden">
+            <div>
+                <div className="bg-background rounded-tr-sm rounded-tl-sm p-2">{ability}</div>
+                <div className="max-w-full min-h-20 max-h-40 aspect-video flex justify-center items-center border border-icon mb-2">{getModifier(score)}</div>
             </div>
+            <SplitBar title={score.toString()}/>
         </button>
     )
 }
