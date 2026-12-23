@@ -33,14 +33,14 @@ function CharacterListLayout(){
             </div>
             <div className="grid grid-cols-3 grid-rows-1 gap-1 bg-background-sec p-2">
                 <section className="flex flex-col gap-1">
-                    <h2 className="text-center text-base sm:text-lg md:text-2xl lg:text-3xl bg-background rounded-tl-lg rounded-tr-lg">Уворот и защита</h2>
+                    <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Уворот и защита</h2>
                     <div className="flex gap-2 h-full">
                         <RoundedInput label={"Уворот"} value={character.dodge} onChange={(changedState) => {handleChangeState("dodge", changedState)}} />
                         <RoundedInput label={"Класс защиты"} value={character.protectionClass} onChange={(changedState) => {handleChangeState("protectionClass", changedState)}} />
                     </div>
                 </section>
                 <section className="flex flex-col gap-1">
-                    <h2 className="text-center sm:text-lg md:text-2xl lg:text-3xl bg-background rounded-tl-lg rounded-tr-lg">Здоровье</h2>
+                    <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Здоровье</h2>
                     <div className="flex">
                         <RoundedInput label={"Текущие"} value={character.currentHp} onChange={(changedState) => { handleChangeState("currentHp", changedState) }} />
                         <div className="w-0.5 bg-icon mt-1 mb-1" />
@@ -52,13 +52,13 @@ function CharacterListLayout(){
                 </section>
                 <section className="flex gap-1 h-full">
                     <div className="flex flex-col gap-1">
-                        <h2 className="text-center sm:text-lg md:text-2xl lg:text-3xl bg-background rounded-tl-lg rounded-tr-lg">Скорость</h2>
+                        <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">Скорость</h2>
                         <div className="flex h-full">
                             <RoundedInput value={character.speed} onChange={(changedState) => { handleChangeState("speed", changedState) }} />
                         </div>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <h2 className="text-center sm:text-lg md:text-2xl lg:text-3xl bg-background rounded-tl-lg rounded-tr-lg">БМ</h2>
+                        <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">БМ</h2>
                         <div className="flex h-full">
                             <RoundedInput value={character.proficiencyBonus} onChange={(changedState) => { handleChangeState("proficiencyBonus", changedState) }} />
                         </div>

@@ -13,9 +13,12 @@
 :root {
   --background: #D9D9D9;
   --background-sec: rgb(255, 255, 255);
+  --bg-title: #1c398e;
+  --roundedinput: #ffffff;
   --slotcard: #EFF6FF;
   --fg-primary: black;
   --fg-secondary: rgb(255, 255, 255);
+  --fg-title: rgb(255, 255, 255);
   --icon: #1c398e;
   --hover: #93C5FD;
 }
@@ -23,9 +26,12 @@
 .dark {
   --background: #161616;
   --background-sec: black;
+  --bg-title: #161616;
+  --roundedinput: #161616;
   --slotcard: #172333;
   --fg-primary: white;
   --fg-secondary: black;
+  --fg-title: #FFC300;
   --icon: #FFC300;
   --hover: #526dbd;
 }
@@ -33,9 +39,12 @@
 @theme {
   --color-background: var(--background);
   --color-background-sec: var(--background-sec);
+  --color-roundedinput: var( --roundedinput);
+  --color-bg-title: var( --bg-title);
   --color-slotcard: var(--slotcard);
   --color-fg-primary: var(--fg-primary);
   --color-fg-secondary: var(--fg-secondary);
+  --color-fg-title: var(--fg-title);
   --color-icon: var(--icon);
   --color-hover: var(--hover);
 }
