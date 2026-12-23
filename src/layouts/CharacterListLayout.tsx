@@ -21,11 +21,11 @@ function CharacterListLayout(){
             <button className="text-center text-5xl bg-background-sec p-2">{character.name}</button>
             <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
                 <div className="w-full grid grid-cols-3 gap-x-5 gap-y-3">
-                    <AbilityScore ability={t('agility')} score={character.agility} onClick={() => handleClickAbility('agility', character.agility, t('agility'))}/>
+                    <AbilityScore ability={t('dexterity')} score={character.agility} onClick={() => handleClickAbility('agility', character.agility, t('dexterity'))}/>
                     <AbilityScore ability={t('strength')} score={character.strength} onClick={() => handleClickAbility('strength', character.strength, t('strength'))}/>
                     <AbilityScore ability={t('intelligence')} score={character.intelligence} onClick={() => handleClickAbility('intelligence', character.intelligence, t('intelligence'))}/>
                     <AbilityScore ability={t('wisdom')} score={character.wisdom} onClick={() => handleClickAbility('wisdom', character.wisdom, t('wisdom'))}/>
-                    <AbilityScore ability={t('physique')} score={character.physique} onClick={() => handleClickAbility('physique', character.physique, t('physique'))}/>
+                    <AbilityScore ability={t('constitution')} score={character.physique} onClick={() => handleClickAbility('physique', character.physique, t('constitution'))}/>
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
                 <button className="w-full h-full flex flex-col">

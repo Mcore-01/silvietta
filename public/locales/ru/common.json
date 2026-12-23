@@ -1,10 +1,10 @@
 {
     "project": "Сильвиэтта",
-    "agility": "Ловкость",
+    "dexterity": "Ловкость",
     "strength": "Сила",
     "intelligence": "Интеллект",
     "wisdom": "Мудрость",
-    "physique": "Телосложение",
+    "constitution": "Телосложение",
     "charisma": "Харизма",
 
     "evasionAndDefense": "Уворот и защита",

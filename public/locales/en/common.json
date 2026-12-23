@@ -1,10 +1,10 @@
 {
     "project": "Silvietta",
-    "agility": "Agility",
+    "dexterity": "Dexterity",
     "strength": "Strength",
     "intelligence": "Intelligence",
     "wisdom": "Wisdom",
-    "physique": "Physique",
+    "constitution": "Constitution",
     "charisma": "Charisma",
 
     "evasionAndDefense": "Evasion and Defense",
