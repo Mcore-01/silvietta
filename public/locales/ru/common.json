@@ -1,0 +1,21 @@
+{
+    "project": "Сильвиэтта",
+    "agility": "Ловкость",
+    "strength": "Сила",
+    "intelligence": "Интеллект",
+    "wisdom": "Мудрость",
+    "physique": "Телосложение",
+    "charisma": "Харизма",
+
+    "evasionAndDefense": "Уворот и защита",
+    "evasion": "Уворот",
+    "armorClass": "Класс защиты",
+
+    "health": "Здоровье",
+    "currentHP": "Текущие",
+    "temporaryHP": "Временные",
+    "maximumHP": "Максимум",
+
+    "speed": "Скорость",
+    "proficiencyBonus": "БМ"
+}

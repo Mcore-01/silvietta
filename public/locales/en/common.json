@@ -1,0 +1,21 @@
+{
+    "project": "Silvietta",
+    "agility": "Agility",
+    "strength": "Strength",
+    "intelligence": "Intelligence",
+    "wisdom": "Wisdom",
+    "physique": "Physique",
+    "charisma": "Charisma",
+
+    "evasionAndDefense": "Evasion and Defense",
+    "evasion": "Evasion",
+    "armorClass": "Armor Class",
+
+    "health": "Health",
+    "currentHP": "Current",
+    "temporaryHP": "Temporary",
+    "maximumHP": "Maximum",
+
+    "speed": "Speed",
+    "proficiencyBonus": "PB"
+}
