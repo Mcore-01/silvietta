@@ -1,10 +1,21 @@
 import { useTranslation } from "react-i18next"
-import { createCharacter } from "../services/CharacterService"
+import { createCharacter, getAllCharacter } from "../services/CharacterService"
+import { useEffect, useState } from "react"
+import type { Character } from "../models/Character"
 
 function MainLayout() {
     const {t} = useTranslation() 
+    const [characters, setCharacter] = useState<Character[]>([])
+
+    useEffect(() => {
+        (async() =>{
+            const result = await getAllCharacter()
+            setCharacter(result)
+        })()
+    }, [])
     const handleCreate = async() => {
-        await createCharacter()
+        const createdCharacter = await createCharacter()
+        setCharacter(prev => [...prev, createdCharacter])
     }
 
     return (
@@ -17,6 +28,9 @@ function MainLayout() {
                     {t('createCharacter')}
                 </div>
             </button>
+            <div>
+                {characters.map((character) => (<div>{character.id}</div>) )}
+            </div>
         </div>
     )
 }
