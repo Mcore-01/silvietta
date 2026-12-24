@@ -2,28 +2,21 @@ import type { Character } from "../models/Character";
 
 const PREFIX = "cha";
 const DELAYTIME = 300;
-const MAX_ID = 29123124;
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-const generateNumber = (): number => Math.floor(Math.random() * MAX_ID);
 
-function createUniqueCharacterId(): number {
-    while (true) {
-        const id = generateNumber();
-        if (localStorage.getItem(`${PREFIX}${id}`) === null) {
-            return id;
-        }
-    }
-}
 
-export async function createCharacter(character: Character): Promise<number> {
+
+export async function createCharacter(): Promise<Character> {
     await sleep(DELAYTIME);
-    character.id = createUniqueCharacterId();
+    const character: Character = {id: crypto.randomUUID(), name: '', avatar: '', proficiencyBonus: 2, agility: 0, strength: 0, intelligence: 0, wisdom: 0,  physique: 0,
+        charisma: 0, dodge: 0, protectionClass: 0, currentHp: 10, maxHp: 20, temporaryHp: 0, speed: 30}
+
     localStorage.setItem(`${PREFIX}${character.id}`, JSON.stringify(character));
-    return character.id;
+    return character;
 }
 
-export async function getCharacterById(id: number): Promise<Character | null> {
+export async function getCharacterById(id: string): Promise<Character | null> {
     await sleep(DELAYTIME);
     const characterAsString: string | null = localStorage.getItem(`${PREFIX}${id}`);
 
@@ -54,7 +47,7 @@ export async function getAllCharacter(): Promise<Character[]> {
     return characters;
 }
 
-export async function deleteCharacter(id: number): Promise<void> {
+export async function deleteCharacter(id: string): Promise<void> {
     await sleep(DELAYTIME);
     localStorage.removeItem(`${PREFIX}${id}`);
 }

@@ -17,5 +17,7 @@
     "maximumHP": "Максимум",
 
     "speed": "Скорость",
-    "proficiencyBonus": "БМ"
+    "proficiencyBonus": "БМ",
+
+    "createCharacter": "Создать персонажа"
 }

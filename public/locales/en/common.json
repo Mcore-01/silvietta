@@ -17,5 +17,7 @@
     "maximumHP": "Maximum",
 
     "speed": "Speed",
-    "proficiencyBonus": "PB"
+    "proficiencyBonus": "PB",
+
+    "createCharacter": "Create character"
 }
