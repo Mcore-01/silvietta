@@ -7,7 +7,7 @@ function App() {
         <div className='flex flex-col h-lvh gap-3 p-2 bg-background text-fg-primary'>
             <HeaderLayout />
             <MainLayout />
-            {/* <CharacterListLayout /> */}
+            <CharacterListLayout />
         </div>
     )
 }
