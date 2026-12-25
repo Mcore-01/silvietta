@@ -8,6 +8,9 @@ import { editCharacter, getCharacterById } from "../services/CharacterService";
 import type { Character } from "../models/Character";
 import ModalAbilityScore from "../components/Character/ModalAbilityScore";
 import type { Ability } from "../components/Character/Ability";
+import Spinner from "../components/Spinner";
+import NotFound from "../components/NotFound";
+import CharacterListHeader from "../components/Character/CharacterListHeader";
 
 function CharacterListLayout(){
     const [character, setCharacter] = useState<Character>()
@@ -38,10 +41,10 @@ function CharacterListLayout(){
         }
     }
 
-    if(loading) return (<div>Загрузка...</div>)
-    if(!character) return (<div>Не найден!</div>)
+    if(loading) return (<Spinner />)
+    if(!character) return (<NotFound />)
     
-    const handleChangeProperty = async (field: string, value: number) => {
+    const handleChangeProperty = async (field: string, value: number | string) => {
         if (!character) 
             return
         const updated = { ...character, [field]: value }
@@ -52,15 +55,15 @@ function CharacterListLayout(){
     const handleChangeState = (state: string, value: number) =>{
         handleChangeProperty(state, value)
     }
+
     const handleClickAbility = (ability: string, value: number, label: string) =>{
-        console.log(`${ability}, ${value}, ${label}`)
         setModalAbilitySettings({label: label, ability: ability, score: value})
         setIsModalOpen(true)
     }
 
     return (
         <section className="flex flex-col gap-1 text-icon">
-            <button className="text-center text-5xl bg-background-sec p-2">{character.name}</button>
+            <CharacterListHeader oldName={character.name} onChangeName={(newName) => handleChangeProperty('name', newName)} />
             <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
                 <div className="w-full grid grid-cols-3 gap-x-5 gap-y-3">
                     <AbilityScore ability={t('dexterity')} score={character.agility} onClick={() => handleClickAbility('agility', character.agility, t('dexterity'))}/>

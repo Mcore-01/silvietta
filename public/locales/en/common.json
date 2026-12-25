@@ -21,5 +21,8 @@
 
     "createCharacter": "Create character",
 
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+
+    "notFound": "Not found",
+    "loading": "Loading"
 }

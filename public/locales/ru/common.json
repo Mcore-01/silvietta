@@ -21,5 +21,8 @@
 
     "createCharacter": "Создать персонажа",
 
-    "confirm": "Применить"
+    "confirm": "Применить",
+
+    "notFound": "Не найдено",
+    "loading": "Загрузка"
 }
