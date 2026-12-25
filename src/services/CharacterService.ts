@@ -5,8 +5,6 @@ const DELAYTIME = 300;
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
-
-
 export async function createCharacter(): Promise<Character> {
     await sleep(DELAYTIME);
     const character: Character = {id: crypto.randomUUID(), name: '', avatar: '', proficiencyBonus: 2, agility: 0, strength: 0, intelligence: 0, wisdom: 0,  physique: 0,

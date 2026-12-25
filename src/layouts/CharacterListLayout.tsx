@@ -4,12 +4,16 @@ import RoundedInput from "../components/RoundedInput";
 import SplitBar from "../components/SplitBar";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import { getCharacterById } from "../services/CharacterService";
+import { editCharacter, getCharacterById } from "../services/CharacterService";
 import type { Character } from "../models/Character";
+import ModalAbilityScore from "../components/Character/ModalAbilityScore";
+import type { Ability } from "../components/Character/Ability";
 
 function CharacterListLayout(){
     const [character, setCharacter] = useState<Character>()
     const [loading, setLoading] = useState(true)
+    const [isModalOpen, setIsModalOpen] = useState(false)
+    const [modalAbilitySettings, setModalAbilitySettings] = useState<Ability>({label: "", ability: "", score: 0})
     const { id } = useParams<'id'>()
     const { t } = useTranslation()
 
@@ -18,32 +22,42 @@ function CharacterListLayout(){
             setLoading(false)
             return
         }
-
         setLoading(true);
 
-        (async () => {
-           
-            try{
-                const result = await getCharacterById(id)
-                if(result)
-                    setCharacter(result)
-            }
-            finally{
-                setLoading(false)
-            }
-              
-        })()
+        fetchCharacterAsync(id)
     }, [id])
+
+    const fetchCharacterAsync = async(id: string) =>{
+        try{
+            const result = await getCharacterById(id)
+            if(result)
+                setCharacter(result)
+        }
+        finally{
+            setLoading(false)
+        }
+    }
 
     if(loading) return (<div>Загрузка...</div>)
     if(!character) return (<div>Не найден!</div>)
+    
+    const handleChangeProperty = async (field: string, value: number) => {
+        if (!character) 
+            return
+        const updated = { ...character, [field]: value }
+        setCharacter(updated)       
+        await editCharacter(updated)
+    }
 
     const handleChangeState = (state: string, value: number) =>{
-        console.log(`${state}, ${value}`)
+        handleChangeProperty(state, value)
     }
     const handleClickAbility = (ability: string, value: number, label: string) =>{
         console.log(`${ability}, ${value}, ${label}`)
+        setModalAbilitySettings({label: label, ability: ability, score: value})
+        setIsModalOpen(true)
     }
+
     return (
         <section className="flex flex-col gap-1 text-icon">
             <button className="text-center text-5xl bg-background-sec p-2">{character.name}</button>
@@ -99,6 +113,13 @@ function CharacterListLayout(){
                     </div>
                 </section>
             </div>
+            {isModalOpen && 
+                <ModalAbilityScore 
+                    ability={modalAbilitySettings}
+                    onClose={() => {setIsModalOpen(false); console.log(modalAbilitySettings)}} 
+                    onConfirm={(newScore) => { setIsModalOpen(false); handleChangeProperty(modalAbilitySettings.ability, newScore)}}>
+                </ModalAbilityScore>
+            }
         </section>
     )
 }

@@ -19,5 +19,7 @@
     "speed": "Speed",
     "proficiencyBonus": "PB",
 
-    "createCharacter": "Create character"
+    "createCharacter": "Create character",
+
+    "confirm": "Confirm"
 }

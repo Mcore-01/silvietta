@@ -19,5 +19,7 @@
     "speed": "Скорость",
     "proficiencyBonus": "БМ",
 
-    "createCharacter": "Создать персонажа"
+    "createCharacter": "Создать персонажа",
+
+    "confirm": "Применить"
 }
