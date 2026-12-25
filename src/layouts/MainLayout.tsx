@@ -1,21 +1,15 @@
 import { useTranslation } from "react-i18next"
-import { createCharacter, getAllCharacter } from "../services/CharacterService"
-import { useEffect, useState } from "react"
-import type { Character } from "../models/Character"
+import { createCharacter } from "../services/CharacterService"
+import { useNavigate } from "react-router-dom"
+import { setSelectedCharacter } from "../services/InitializationService"
 
 function MainLayout() {
     const {t} = useTranslation() 
-    const [characters, setCharacter] = useState<Character[]>([])
-
-    useEffect(() => {
-        (async() =>{
-            const result = await getAllCharacter()
-            setCharacter(result)
-        })()
-    }, [])
+    const navigate = useNavigate()
     const handleCreate = async() => {
         const createdCharacter = await createCharacter()
-        setCharacter(prev => [...prev, createdCharacter])
+        setSelectedCharacter(createdCharacter.id)
+        navigate(`/cha-list/${createdCharacter.id}`)
     }
 
     return (
@@ -28,9 +22,6 @@ function MainLayout() {
                     {t('createCharacter')}
                 </div>
             </button>
-            <div>
-                {characters.map((character) => (<div>{character.id}</div>) )}
-            </div>
         </div>
     )
 }

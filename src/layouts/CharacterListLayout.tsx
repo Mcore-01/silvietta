@@ -1,17 +1,45 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AbilityScore from "../components/Character/AbilityScore";
 import RoundedInput from "../components/RoundedInput";
 import SplitBar from "../components/SplitBar";
-import { CharacterData } from "../data/CharacterData";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
+import { getCharacterById } from "../services/CharacterService";
+import type { Character } from "../models/Character";
 
 function CharacterListLayout(){
-    const [character, setCharacter] = useState(CharacterData[0])
+    const [character, setCharacter] = useState<Character>()
+    const [loading, setLoading] = useState(true)
+    const { id } = useParams<'id'>()
     const { t } = useTranslation()
+
+    useEffect(() => {
+        if(!id){
+            setLoading(false)
+            return
+        }
+
+        setLoading(true);
+
+        (async () => {
+           
+            try{
+                const result = await getCharacterById(id)
+                if(result)
+                    setCharacter(result)
+            }
+            finally{
+                setLoading(false)
+            }
+              
+        })()
+    }, [id])
+
+    if(loading) return (<div>Загрузка...</div>)
+    if(!character) return (<div>Не найден!</div>)
 
     const handleChangeState = (state: string, value: number) =>{
         console.log(`${state}, ${value}`)
-        setCharacter(prev => ( {...prev, [state]: value}))
     }
     const handleClickAbility = (ability: string, value: number, label: string) =>{
         console.log(`${ability}, ${value}, ${label}`)
