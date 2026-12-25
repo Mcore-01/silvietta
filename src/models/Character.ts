@@ -7,7 +7,7 @@ export interface Character {
     strength: number;
     intelligence: number;
     wisdom: number;
-    physique: number;
+    constitution: number;
     charisma: number;
     dodge: number;
     protectionClass: number;

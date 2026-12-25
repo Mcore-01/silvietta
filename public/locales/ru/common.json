@@ -7,8 +7,8 @@
     "constitution": "Телосложение",
     "charisma": "Харизма",
 
-    "evasionAndDefense": "Уворот и защита",
-    "evasion": "Уворот",
+    "dodgeAndDefense": "Уворот и защита",
+    "dodge": "Уворот",
     "armorClass": "Класс защиты",
 
     "health": "Здоровье",
@@ -24,5 +24,6 @@
     "confirm": "Применить",
 
     "notFound": "Не найдено",
-    "loading": "Загрузка"
+    "loading": "Загрузка",
+    "enterName": "Введите имя"
 }

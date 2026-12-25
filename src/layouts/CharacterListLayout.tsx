@@ -70,7 +70,7 @@ function CharacterListLayout(){
                     <AbilityScore ability={t('strength')} score={character.strength} onClick={() => handleClickAbility('strength', character.strength, t('strength'))}/>
                     <AbilityScore ability={t('intelligence')} score={character.intelligence} onClick={() => handleClickAbility('intelligence', character.intelligence, t('intelligence'))}/>
                     <AbilityScore ability={t('wisdom')} score={character.wisdom} onClick={() => handleClickAbility('wisdom', character.wisdom, t('wisdom'))}/>
-                    <AbilityScore ability={t('constitution')} score={character.physique} onClick={() => handleClickAbility('physique', character.physique, t('constitution'))}/>
+                    <AbilityScore ability={t('constitution')} score={character.constitution} onClick={() => handleClickAbility('constitution', character.constitution, t('constitution'))}/>
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
                 <button className="w-full h-full flex flex-col">
@@ -80,10 +80,10 @@ function CharacterListLayout(){
             </div>
             <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-background-sec p-2">
                 <section className="flex flex-col gap-2">
-                    <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('evasionAndDefense')}</h2>
+                    <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('dodgeAndDefense')}</h2>
                     <div className="flex gap-2 h-full">
                         <div className="flex h-full rounded-bl-2xl border border-stats-border overflow-hidden">
-                            <RoundedInput label={t('evasion')} value={character.dodge} onChange={(changedState) => {handleChangeState("dodge", changedState)}} />
+                            <RoundedInput label={t('dodge')} value={character.dodge} onChange={(changedState) => {handleChangeState("dodge", changedState)}} />
                         </div>
                         <div className="flex h-full rounded-br-2xl border border-stats-border overflow-hidden">
                             <RoundedInput label={t('armorClass')} value={character.protectionClass} onChange={(changedState) => {handleChangeState("protectionClass", changedState)}} />

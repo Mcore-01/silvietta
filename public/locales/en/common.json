@@ -7,8 +7,8 @@
     "constitution": "Constitution",
     "charisma": "Charisma",
 
-    "evasionAndDefense": "Evasion and Defense",
-    "evasion": "Evasion",
+    "dodgeAndDefense": "Dodge and Defense",
+    "dodge": "Dodge",
     "armorClass": "Armor Class",
 
     "health": "Health",
@@ -24,5 +24,6 @@
     "confirm": "Confirm",
 
     "notFound": "Not found",
-    "loading": "Loading"
+    "loading": "Loading",
+    "enterName": "EnterName"
 }
