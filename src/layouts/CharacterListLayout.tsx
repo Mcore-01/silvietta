@@ -66,7 +66,7 @@ function CharacterListLayout(){
             <CharacterListHeader oldName={character.name} onChangeName={(newName) => handleChangeProperty('name', newName)} />
             <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
                 <div className="w-full grid grid-cols-3 gap-x-5 gap-y-3">
-                    <AbilityScore ability={t('dexterity')} score={character.agility} onClick={() => handleClickAbility('agility', character.agility, t('dexterity'))}/>
+                    <AbilityScore ability={t('dexterity')} score={character.dexterity} onClick={() => handleClickAbility('agility', character.dexterity, t('dexterity'))}/>
                     <AbilityScore ability={t('strength')} score={character.strength} onClick={() => handleClickAbility('strength', character.strength, t('strength'))}/>
                     <AbilityScore ability={t('intelligence')} score={character.intelligence} onClick={() => handleClickAbility('intelligence', character.intelligence, t('intelligence'))}/>
                     <AbilityScore ability={t('wisdom')} score={character.wisdom} onClick={() => handleClickAbility('wisdom', character.wisdom, t('wisdom'))}/>

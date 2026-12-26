@@ -1,9 +1,19 @@
 import { useTranslation } from "react-i18next"
-import { createCharacter } from "../services/CharacterService"
+import { createCharacter, getAllCharacter } from "../services/CharacterService"
 import { useNavigate } from "react-router-dom"
-import { setSelectedCharacter } from "../services/InitializationService"
+import { getSelectedCharacter, setSelectedCharacter } from "../services/InitializationService"
+import { useEffect } from "react"
 
 function MainLayout() {
+    useEffect(() =>{
+        (async()=>{
+            const characters = await getAllCharacter()
+            const selectedCharacter = getSelectedCharacter()
+            if(!selectedCharacter && characters.length !== 0){
+                navigate(`/cha-registry`)
+            }
+        })()
+    },[])
     const {t} = useTranslation() 
     const navigate = useNavigate()
     const handleCreate = async() => {

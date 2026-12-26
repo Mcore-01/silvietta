@@ -3,6 +3,7 @@ import HeaderLayout from "./layouts/HeaderLayout"
 import MainLayout from "./layouts/MainLayout"
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { getSelectedCharacter } from "./services/InitializationService"
+import CharacterRegistryLayout from "./layouts/CharacterRegistryLayout"
 
 function App() {
     const initialPath = (() =>{
@@ -17,6 +18,7 @@ function App() {
                 <Routes>
                     <Route path="" element={<MainLayout />}/>
                     <Route path="/cha-list/:id" element={<CharacterListLayout />}/>
+                    <Route path="/cha-registry" element={<CharacterRegistryLayout />}/>
                 </Routes>
             </MemoryRouter>
         </div>

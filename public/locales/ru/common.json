@@ -19,11 +19,13 @@
     "speed": "Скорость",
     "proficiencyBonus": "БМ",
 
-    "createCharacter": "Создать персонажа",
+    "createCharacter": "Создание персонажа",
 
     "confirm": "Применить",
 
     "notFound": "Не найдено",
     "loading": "Загрузка",
-    "enterName": "Введите имя"
+    "enterName": "Введите имя",
+    "unnamed": "Безымянный",
+    "characterRegistry": "Список персонажей"
 }

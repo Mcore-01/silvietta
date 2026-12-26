@@ -6,7 +6,7 @@ export const CharacterData: Character[] = [
         name: 'Призрак', 
         avatar: 'https://static.vecteezy.com/system/resources/thumbnails/053/319/776/small/mysterious-ghostly-figure-in-black-sunglasses-eerie-and-minimalistic-halloween-concept-at-bangkok-thailand-photo.jpg',
         proficiencyBonus: 2,
-        agility: 15,
+        dexterity: 15,
         strength: 14,
         intelligence: 10,
         wisdom: 9,

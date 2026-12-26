@@ -8,3 +8,7 @@ export function setSelectedCharacter(id: string){
 export function getSelectedCharacter(): string | null {
     return localStorage.getItem(`${PREFIX}${SELECTEDCHARACTER}`)
 }
+
+export function deleteSelectedCharacter(): void {
+    return localStorage.removeItem(`${PREFIX}${SELECTEDCHARACTER}`)
+}

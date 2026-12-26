@@ -25,5 +25,7 @@
 
     "notFound": "Not found",
     "loading": "Loading",
-    "enterName": "EnterName"
+    "enterName": "Enter name",
+    "unnamed": "Unnamed",
+    "characterRegistry": "Character list"
 }

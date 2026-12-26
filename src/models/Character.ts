@@ -3,7 +3,7 @@ export interface Character {
     name: string;
     avatar: string;
     proficiencyBonus: number;
-    agility: number;
+    dexterity: number;
     strength: number;
     intelligence: number;
     wisdom: number;
@@ -15,4 +15,5 @@ export interface Character {
     maxHp: number;
     temporaryHp: number;
     speed: number;
+    notes: string;
 }

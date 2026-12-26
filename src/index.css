@@ -21,6 +21,7 @@
   --fg-title: rgb(255, 255, 255);
   --icon: #1c398e;
   --hover: #93C5FD;
+  --muted: #575353;
   --stats-border: #1c398e;
 }
 
@@ -35,6 +36,7 @@
   --fg-title: #FFC300;
   --icon: #FFC300;
   --hover: #526dbd;
+  --muted: #636363;
   --stats-border: #161616;
 }
 
@@ -49,6 +51,7 @@
   --color-fg-title: var(--fg-title);
   --color-icon: var(--icon);
   --color-hover: var(--hover);
+  --color-muted: var(--muted);
   --color-stats-border: var(--stats-border);
 }
 
