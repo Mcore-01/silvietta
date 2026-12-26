@@ -75,7 +75,6 @@ function CharacterListLayout(){
                 </div>
                 <button className="w-full h-full flex flex-col">
                     <img src={character.avatar} alt="Изображение персонажа" className="h-full border border-icon mb-2"/>
-                    <SplitBar />
                 </button>
             </div>
             <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-background-sec p-2">
