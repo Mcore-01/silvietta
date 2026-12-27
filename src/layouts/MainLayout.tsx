@@ -23,7 +23,7 @@ function MainLayout() {
     }
 
     return (
-        <div className="flex flex-col justify-center items-center h-full">
+        <div className="flex flex-col justify-center items-center w-full h-full">
             <button className="relative overflow-hidden min-h-20 -top-10" onClick={handleCreate}>
                 <div className="absolute h-30 w-2 translate-x-3 -translate-y-7 rotate-17 border-l border-r border-icon z-10"></div>
                 <div className="flex flex-col justify-center items-center bg-background-sec 

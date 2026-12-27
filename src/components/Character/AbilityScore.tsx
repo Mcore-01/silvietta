@@ -12,7 +12,7 @@ function AbilityScore ({ability, score, onClick}: AbilityScoreProps) {
         <button onClick={() => onClick()} className="flex flex-col justify-between text-center text-base sm:text-lg md:text-2xl lg:text-3xl overflow-hidden">
             <div>
                 <div className="bg-bg-title text-fg-title rounded-tr-sm rounded-tl-sm p-2">{ability}</div>
-                <div className="max-w-full min-h-30 aspect-video flex justify-center items-center border border-icon text-5xl mb-2">{getModifier(score)}</div>
+                <div className="max-w-full min-h-25 flex justify-center items-center border border-icon text-5xl mb-2">{getModifier(score)}</div>
             </div>
             <SplitBar title={score.toString()}/>
         </button>

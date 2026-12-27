@@ -1,20 +1,9 @@
-import { useEffect, useState } from 'react'
 import SvgIcon from '../components/SvgIcon'
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '../providers/ThemeProvider';
 function HeaderLayout(){
-    const [isDarkTheme, setIsDarkTheme] = useState(() => localStorage.getItem('theme') === 'dark')
+    const {isDarkTheme, setIsDarkTheme} = useTheme()
     const { t, i18n } = useTranslation('common');
-    useEffect(() => {
-        if (isDarkTheme) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-            localStorage.setItem('language', 'en');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-            localStorage.setItem('language', 'ru');
-        }
-    }, [isDarkTheme]);
 
     const toggleLanguage = () => {
         const nextLang = i18n.language === 'ru' ? 'en' : 'ru';

@@ -25,14 +25,6 @@ function CharacterListHeader({oldName, onChangeName}: CharacterListHeaderProps){
                 placeholder={t('enterName')}
                 onChange={(e) => setName(e.target.value)} 
                 onBlur={(e) => onChangeName(e.target.value)}/>
-            <div className="flex justify-end items-center gap-2 p-1">
-                <button className="bg-background h-15 pt-1">
-                    <SvgIcon src={`./icons/export.svg`} className={`w-17 h-10 bg-icon cursor-pointer`} />
-                </button>
-                <button className="bg-background h-15 pt-1">
-                    <SvgIcon src={`./icons/import.svg`} className={`w-17 h-10 bg-icon cursor-pointer`} />
-                </button>
-            </div>
         </header>
     )
 }
