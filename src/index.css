@@ -60,3 +60,10 @@ body {
   font-weight: 300;
   background-color: var(--background);
 }
+
+html, body {
+  width: fit-content;
+  height: fit-content;
+  min-width: 840px;
+  min-height: 600px;
+}
