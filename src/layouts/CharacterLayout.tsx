@@ -69,7 +69,7 @@ function CharacterLayout(){
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
                 <button>
-                    <img src={character.avatar} alt={t('characterImage')} className="h-full border border-icon"/>
+                    <img src={character.avatar} alt={t('characterImage')} className="h-full border border-icon flex justify-center items-center"/>
                 </button>
             </div>
             <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-background-sec p-2">
@@ -109,7 +109,7 @@ function CharacterLayout(){
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('proficiencyBonus')}</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
-                            <RoundedInput min={1} max={9} value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
+                            <RoundedInput min={1} max={9} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
                         </div>
                     </div>
                 </section>

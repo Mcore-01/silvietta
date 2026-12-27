@@ -8,7 +8,7 @@ const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 export async function createCharacter(): Promise<Character> {
     await sleep(DELAYTIME);
     const character: Character = {id: crypto.randomUUID(), name: '', avatar: '', proficiencyBonus: 2, dexterity: 0, strength: 0, intelligence: 0, wisdom: 0,  constitution: 0,
-        charisma: 0, dodge: 0, protectionClass: 0, currentHp: 10, maxHp: 20, temporaryHp: 0, speed: 30, notes:''}
+        charisma: 0, dodge: 1, protectionClass: 1, currentHp: 10, maxHp: 20, temporaryHp: 0, speed: 30, notes:''}
 
     localStorage.setItem(`${PREFIX}${character.id}`, JSON.stringify(character));
     return character;

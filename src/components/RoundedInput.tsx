@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useDebounce from "../callbacks/useDebounce";
 
 interface RoundedInputProps{
@@ -7,12 +7,22 @@ interface RoundedInputProps{
     reverseRoundedAngle?: boolean;
     min?: number;
     max?: number;
+    withPlus?: boolean
     onChange: (changedValue: number) => void;
 }
-function RoundedInput({label, value, min = 0, max = 100, reverseRoundedAngle: reverseRoundedAngle, onChange}: RoundedInputProps){
+
+function RoundedInput({label, value, min = 0, max = 100, withPlus = false, reverseRoundedAngle, onChange}: RoundedInputProps){
     const [inputText, setInputText] = useState(value);
+    const [focused, setFocused] = useState(false);
     const debouncedInputText = useDebounce(inputText, 500)
+    const isFirst = useRef(true)
+
     useEffect(() => {
+        if(isFirst.current){
+            isFirst.current = false;
+            return
+        }
+
         onChange(Number(debouncedInputText))
     }, [debouncedInputText]);
 
@@ -21,14 +31,24 @@ function RoundedInput({label, value, min = 0, max = 100, reverseRoundedAngle: re
             <div className={`${label ? "block" : "hidden"}`}>{label}</div>
             <input className={`row-start-2 bg-background-sec border border-icon ${reverseRoundedAngle ? 
                 "rounded-tr-lg rounded-bl-lg" : "rounded-tl-lg rounded-br-lg"} text-center text-3xl`} 
-                value={inputText}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => { 
-                    e.target.value = e.target.value.replace(/\D/g, ''); 
-                    if(Number(e.target.value) < min)
-                        e.target.value = min.toString();
-                    if(Number(e.target.value) >= max)
-                        e.target.value = max.toString();
-                    setInputText(Number(e.target.value));
+                value={withPlus && !focused ? `+${inputText}` : inputText}
+                onChange={(e) => { 
+                    let currentInputText = Number(e.target.value.replace(/\D/g, '')); 
+                    if(currentInputText > max){
+                        currentInputText = max;
+                    }
+                    setInputText(currentInputText);
+                }}
+                onBlur={(e) => {
+                    let currentInputText = Number(e.target.value.replace(/\D/g, '')); 
+                    if(currentInputText < min){
+                        currentInputText = min;
+                    }
+                    setInputText(currentInputText);
+                    setFocused(false)
+                }}
+                onFocus={() => {
+                    setFocused(true)
                 }}/>
         </div>
     )
