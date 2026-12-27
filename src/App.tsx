@@ -1,4 +1,4 @@
-import CharacterListLayout from "./layouts/CharacterListLayout"
+import CharacterLayout from "./layouts/CharacterLayout"
 import HeaderLayout from "./layouts/HeaderLayout"
 import MainLayout from "./layouts/MainLayout"
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -24,7 +24,7 @@ function App() {
                                     <MainLayout />
                                 </div>
                             }/>
-                            <Route path="/cha-list/:id" element={<CharacterListLayout />}/>
+                            <Route path="/cha-list/:id" element={<CharacterLayout />}/>
                             <Route path="/cha-registry" element={<CharacterRegistryLayout />}/>
                         </Routes>
                     </MemoryRouter>

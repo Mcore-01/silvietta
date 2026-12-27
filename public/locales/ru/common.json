@@ -27,5 +27,6 @@
     "loading": "Загрузка",
     "enterName": "Введите имя",
     "unnamed": "Безымянный",
-    "characterRegistry": "Список персонажей"
+    "characterRegistry": "Список персонажей",
+    "characterImage": "Изображение персонажа"
 }

@@ -27,5 +27,6 @@
     "loading": "Loading",
     "enterName": "Enter name",
     "unnamed": "Unnamed",
-    "characterRegistry": "Character list"
+    "characterRegistry": "Character list",
+    "characterImage": "Character Image"
 }
