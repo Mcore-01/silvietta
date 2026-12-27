@@ -6,8 +6,6 @@
   "action": {
     "title": "Сильвиэтта",
     "icon": "/brand_mark.svg",
-    "popover": "/",
-    "height": 1080,
-    "width": 720
+    "popover": "/"
   }
 }
