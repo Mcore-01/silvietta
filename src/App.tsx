@@ -15,7 +15,7 @@ function App() {
     return (
         <ThemeProvider>
             <div className='flex flex-col h-lvh bg-background text-fg-primary'>
-                <div className="flex flex-col h-150 w-210 self-center">
+                <div className="flex flex-col h-175 w-210 self-center">
                     <MemoryRouter initialEntries={[initialPath]}>
                         <Routes>
                             <Route path="" element={
