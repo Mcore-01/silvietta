@@ -77,10 +77,10 @@ function CharacterLayout(){
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('dodgeAndDefense')}</h2>
                     <div className="flex gap-2 h-full">
                         <div className="flex rounded-bl-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-roundedinput">
-                            <RoundedInput label={t('dodge')} value={character.dodge} onChange={(changedState) => {handleChangeProperty("dodge", changedState)}} />
+                            <RoundedInput min={1} max={99} label={t('dodge')} value={character.dodge} onChange={(changedState) => {handleChangeProperty("dodge", changedState)}} />
                         </div>
                         <div className="flex rounded-br-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-roundedinput">
-                            <RoundedInput label={t('armorClass')} value={character.protectionClass} onChange={(changedState) => {handleChangeProperty("protectionClass", changedState)}} />
+                            <RoundedInput min={1} max={9} label={t('armorClass')} value={character.protectionClass} onChange={(changedState) => {handleChangeProperty("protectionClass", changedState)}} />
                         </div>
                     </div>
                 </section>
@@ -88,13 +88,13 @@ function CharacterLayout(){
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('health')}</h2>
                     <div className="flex rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 pt-0 bg-roundedinput">
                         <div className="flex -mt-2.5">
-                            <RoundedInput label={t('currentHP')} value={character.currentHp} onChange={(changedState) => { handleChangeProperty("currentHp", changedState) }} />
+                            <RoundedInput min={1} max={character.maxHp} label={t('currentHP')} value={character.currentHp} onChange={(changedState) => { handleChangeProperty("currentHp", changedState) }} />
                         </div>
                         <div className="w-0.75 bg-icon m-1" />
                         <div className="-mt-2.5">
-                            <RoundedInput label={t('temporaryHP')} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("temporaryHp", changedState) }} />
+                            <RoundedInput min={1} max={999} label={t('temporaryHP')} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("temporaryHp", changedState) }} />
                             <div className="-mt-3.5">
-                                <RoundedInput label={t('maximumHP')} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("maxHp", changedState) }} />
+                                <RoundedInput min={character.currentHp} max={999} label={t('maximumHP')} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("maxHp", changedState) }} />
                             </div>
                         </div>
                     </div>
@@ -103,13 +103,13 @@ function CharacterLayout(){
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('speed')}</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
-                            <RoundedInput value={character.speed} onChange={(changedState) => { handleChangeProperty("speed", changedState) }} />
+                            <RoundedInput min={1} max={999} value={character.speed} onChange={(changedState) => { handleChangeProperty("speed", changedState) }} />
                         </div>
                     </div>
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('proficiencyBonus')}</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
-                            <RoundedInput value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
+                            <RoundedInput min={1} max={9} value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
                         </div>
                     </div>
                 </section>
