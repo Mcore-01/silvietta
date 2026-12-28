@@ -9,7 +9,7 @@ import ModalAbilityScore from "../components/Character/ModalAbilityScore";
 import type { Ability } from "../components/Character/Ability";
 import Spinner from "../components/Spinner";
 import NotFound from "../components/NotFound";
-import CharacterListHeader from "../components/Character/CharacterListHeader";
+import CharacterHeader from "../components/Character/CharacterHeader";
 import useDebounce from "../callbacks/useDebounce";
 import ModalAvatar from "../components/Character/ModalAvatar";
 import { CURRENT_HP_MIN, DODGE_MAX, DODGE_MIN, MAX_HP_MAX, PROFICIENCY_BONUS_MAX, PROFICIENCY_BONUS_MIN, 
@@ -45,7 +45,7 @@ function CharacterLayout(){
                 setLoading(false);
             }
         })(id);
-        
+
     }, [id]);
 
     useEffect(() => {
@@ -82,7 +82,7 @@ function CharacterLayout(){
 
     return (
         <section className="text-icon">
-            <CharacterListHeader oldName={character.name} onChangeName={(newName) => handleChangeProperty('name', newName)} />
+            <CharacterHeader characterName={character.name} onChangeName={(newName) => handleChangeProperty('name', newName)} />
             <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
                 <div className="grid grid-cols-3 gap-x-5 gap-y-3">
                     <AbilityScore ability={t('dexterity')} score={character.dexterity} onClick={() => handleClickAbility('dexterity', character.dexterity, t('dexterity'))}/>
