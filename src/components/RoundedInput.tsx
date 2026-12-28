@@ -18,7 +18,7 @@ function RoundedInput({label, value, min = 0, max = 100, withPlus = false, rever
         if(!focused){
             setText(String(value));
         }
-    }, [value]);
+    }, [value, focused]);
 
     return (
         <div className="grid grid-cols-1 grid-rows-[min-content_1fr] bg-roundedinput text-sm sm:text-base md:text-lg lg:text-2xl text-center p-1">
