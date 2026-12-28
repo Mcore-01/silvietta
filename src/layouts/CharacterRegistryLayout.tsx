@@ -65,10 +65,10 @@ function CharacterRegistryLayout(){
                                 <h2 className="text-3xl">{character.name === "" ? t('unnamed') : character.name}</h2>  
                             </div>  
                             <div className="flex gap-2">
-                                <button onClick={() => handleDelete(character.id)}>
+                                <button type="button" onClick={() => handleDelete(character.id)}>
                                     <SvgIcon src={`./icons/bucket.svg`} className={`w-8 h-8 bg-icon cursor-pointer`} />
                                 </button>
-                                <button onClick={() => handleNotes(character.id)}>
+                                <button type="button" onClick={() => handleNotes(character.id)}>
                                     {editingCharacter?.id === character.id ? <SvgIcon src={`./icons/arrow_bot.svg`} className={`w-9 h-9 bg-icon cursor-pointer`} /> :
                                     <SvgIcon src={`./icons/arrow_top.svg`} className={`w-9 h-9 bg-icon cursor-pointer`} />}
                                 </button>
@@ -81,7 +81,7 @@ function CharacterRegistryLayout(){
                     </li>))
                 }
             </ul>
-            <button onClick={handleCreate} className="flex justify-between items-center text-3xl p-2 bg-background cursor-pointer">
+            <button type="button" onClick={handleCreate} className="flex justify-between items-center text-3xl p-2 bg-background cursor-pointer">
                 <span className="text-muted">{t("createCharacter")}</span>
                 <SvgIcon src={`./icons/add.svg`} className={`w-8 h-8 bg-muted cursor-pointer`} />
             </button>

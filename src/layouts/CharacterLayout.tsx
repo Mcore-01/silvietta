@@ -91,7 +91,7 @@ function CharacterLayout(){
                     <AbilityScore ability={t('constitution')} score={character.constitution} onClick={() => handleClickAbility('constitution', character.constitution, t('constitution'))}/>
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
-                <button onClick={() => setIsModalAvatarOpen(true)}>
+                <button type="button" onClick={() => setIsModalAvatarOpen(true)}>
                     <img src={character.avatar} alt={t('characterImage')} className="h-full border border-icon flex justify-center items-center"/>
                 </button>
             </div>

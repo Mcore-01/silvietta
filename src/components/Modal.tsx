@@ -18,10 +18,10 @@ function Modal({children, onConfirm, onClose}: ModalProps){
             <div className="w-fit h-fit bg-white p-4 rounded-lg">
                 <div>{children}</div>
                 <div>
-                    <button className="select-none cursor-pointer pl-3 pr-3 rounded-sm hover:bg-black hover:text-white" 
-                    onClick={handleConfirmClick}>
-                        {t('confirm')}
-                </button>
+                    <button type="button" className="select-none cursor-pointer pl-3 pr-3 rounded-sm hover:bg-black hover:text-white" 
+                        onClick={handleConfirmClick}>
+                            {t('confirm')}
+                    </button>
                 </div>
             </div>
         </div>
