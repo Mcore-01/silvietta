@@ -11,11 +11,13 @@ import Spinner from "../components/Spinner";
 import NotFound from "../components/NotFound";
 import CharacterListHeader from "../components/Character/CharacterListHeader";
 import useDebounce from "../callbacks/useDebounce";
+import ModalAvatar from "../components/Character/ModalAvatar";
 
 function CharacterLayout(){
     const [character, setCharacter] = useState<Character>();
     const [loading, setLoading] = useState(true);
     const [editingAbility, setEditingAbility] = useState<Ability | null>(null);
+    const [isModalAvatarOpen, setIsModalAvatarOpen] = useState(false);
     const { id } = useParams<'id'>();
     const { t } = useTranslation();
     const debouncedCharacter = useDebounce(character, 500);
@@ -89,7 +91,7 @@ function CharacterLayout(){
                     <AbilityScore ability={t('constitution')} score={character.constitution} onClick={() => handleClickAbility('constitution', character.constitution, t('constitution'))}/>
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
-                <button>
+                <button onClick={() => setIsModalAvatarOpen(true)}>
                     <img src={character.avatar} alt={t('characterImage')} className="h-full border border-icon flex justify-center items-center"/>
                 </button>
             </div>
@@ -140,10 +142,20 @@ function CharacterLayout(){
                     ability={editingAbility}
                     onClose={() => setEditingAbility(null)} 
                     onConfirm={(newScore) => { 
-                        handleChangeProperty(editingAbility.ability, newScore)
-                        setEditingAbility(null)
+                        handleChangeProperty(editingAbility.ability, newScore);
+                        setEditingAbility(null);
                     }}>
                 </ModalAbilityScore>
+            }
+            {isModalAvatarOpen &&
+                <ModalAvatar 
+                    src={character.avatar} 
+                    onClose={() => setIsModalAvatarOpen(false)}
+                    onConfirm={(newSrc) => {
+                        handleChangeProperty("avatar", newSrc);
+                        setIsModalAvatarOpen(false);
+                    }}>
+                </ModalAvatar>
             }
         </section>
     )

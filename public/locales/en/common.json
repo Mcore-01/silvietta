@@ -28,5 +28,7 @@
     "enterName": "Enter name",
     "unnamed": "Unnamed",
     "characterRegistry": "Character list",
-    "characterImage": "Character Image"
+    "characterImage": "Character Image",
+    "save": "Save",
+    "insertLink": "Insert a link to the image"
 }

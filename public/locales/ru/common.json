@@ -28,5 +28,7 @@
     "enterName": "Введите имя",
     "unnamed": "Безымянный",
     "characterRegistry": "Список персонажей",
-    "characterImage": "Изображение персонажа"
+    "characterImage": "Изображение персонажа",
+    "save": "Сохранить",
+    "insertLink": "Вставьте ссылку на изображение"
 }
