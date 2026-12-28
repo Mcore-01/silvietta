@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AbilityScore from "../components/Character/AbilityScore";
 import RoundedInput from "../components/RoundedInput";
 import { useTranslation } from "react-i18next";
@@ -15,11 +15,11 @@ import useDebounce from "../callbacks/useDebounce";
 function CharacterLayout(){
     const [character, setCharacter] = useState<Character>();
     const [loading, setLoading] = useState(true);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalAbilitySettings, setModalAbilitySettings] = useState<Ability>({label: "", ability: "", score: 0});
+    const [editingAbility, setEditingAbility] = useState<Ability | null>(null);
     const { id } = useParams<'id'>();
     const { t } = useTranslation();
     const debouncedCharacter = useDebounce(character, 500);
+    const isFirst = useRef(true);
 
     useEffect(() => {
         if(!id){
@@ -33,8 +33,18 @@ function CharacterLayout(){
 
     useEffect(() => {
         (async() => {
-            if(debouncedCharacter)
-                await editCharacter(debouncedCharacter);
+            if(debouncedCharacter){
+                if(isFirst.current){
+                    isFirst.current = false;
+                    return;
+                }
+                try {
+                    await editCharacter(debouncedCharacter);
+                } catch (error) {
+                    console.log(error); 
+                }
+            }
+                
         })()
     }, [debouncedCharacter]);
 
@@ -44,8 +54,8 @@ function CharacterLayout(){
             if(result)
                 setCharacter(result);
         }
-        catch(err){
-            console.log(err);
+        catch(error){
+            console.log(error);
         }
         finally{
             setLoading(false);
@@ -55,16 +65,16 @@ function CharacterLayout(){
     if(loading) return (<Spinner />)
     if(!character) return (<NotFound />)
     
-    const handleChangeProperty = async (field: string, value: number | string) => {
+    const handleChangeProperty = (field: string, value: number | string) => {
         if (!character) 
             return;
+        
         const updated = { ...character, [field]: value };
         setCharacter(updated);
     };
 
-    const handleClickAbility = (ability: string, value: number, label: string) =>{
-        setModalAbilitySettings({label: label, ability: ability, score: value});
-        setIsModalOpen(true);
+    const handleClickAbility = (ability: string, score: number, label: string) =>{
+        setEditingAbility({ability, score, label});
     };
 
     return (
@@ -120,16 +130,19 @@ function CharacterLayout(){
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('proficiencyBonus')}</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
-                            <RoundedInput min={-10} max={9} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
+                            <RoundedInput min={0} max={9} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
                         </div>
                     </div>
                 </section>
             </div>
-            {isModalOpen && 
+            {editingAbility && 
                 <ModalAbilityScore 
-                    ability={modalAbilitySettings}
-                    onClose={() => {setIsModalOpen(false)}} 
-                    onConfirm={(newScore) => { setIsModalOpen(false); handleChangeProperty(modalAbilitySettings.ability, newScore)}}>
+                    ability={editingAbility}
+                    onClose={() => setEditingAbility(null)} 
+                    onConfirm={(newScore) => { 
+                        handleChangeProperty(editingAbility.ability, newScore)
+                        setEditingAbility(null)
+                    }}>
                 </ModalAbilityScore>
             }
         </section>
