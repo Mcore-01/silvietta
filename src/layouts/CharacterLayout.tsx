@@ -10,33 +10,45 @@ import type { Ability } from "../components/Character/Ability";
 import Spinner from "../components/Spinner";
 import NotFound from "../components/NotFound";
 import CharacterListHeader from "../components/Character/CharacterListHeader";
+import useDebounce from "../callbacks/useDebounce";
 
 function CharacterLayout(){
-    const [character, setCharacter] = useState<Character>()
-    const [loading, setLoading] = useState(true)
-    const [isModalOpen, setIsModalOpen] = useState(false)
-    const [modalAbilitySettings, setModalAbilitySettings] = useState<Ability>({label: "", ability: "", score: 0})
-    const { id } = useParams<'id'>()
-    const { t } = useTranslation()
+    const [character, setCharacter] = useState<Character>();
+    const [loading, setLoading] = useState(true);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [modalAbilitySettings, setModalAbilitySettings] = useState<Ability>({label: "", ability: "", score: 0});
+    const { id } = useParams<'id'>();
+    const { t } = useTranslation();
+    const debouncedCharacter = useDebounce(character, 500);
 
     useEffect(() => {
         if(!id){
-            setLoading(false)
-            return
+            setLoading(false);
+            return;
         }
         setLoading(true);
 
-        fetchCharacterAsync(id)
-    }, [id])
+        fetchCharacterAsync(id);
+    }, [id]);
+
+    useEffect(() => {
+        (async() => {
+            if(debouncedCharacter)
+                await editCharacter(debouncedCharacter);
+        })()
+    }, [debouncedCharacter]);
 
     const fetchCharacterAsync = async(id: string) =>{
         try{
-            const result = await getCharacterById(id)
+            const result = await getCharacterById(id);
             if(result)
-                setCharacter(result)
+                setCharacter(result);
+        }
+        catch(err){
+            console.log(err);
         }
         finally{
-            setLoading(false)
+            setLoading(false);
         }
     }
 
@@ -45,16 +57,15 @@ function CharacterLayout(){
     
     const handleChangeProperty = async (field: string, value: number | string) => {
         if (!character) 
-            return
-        const updated = { ...character, [field]: value }
-        setCharacter(updated)       
-        await editCharacter(updated)
-    }
+            return;
+        const updated = { ...character, [field]: value };
+        setCharacter(updated);
+    };
 
     const handleClickAbility = (ability: string, value: number, label: string) =>{
-        setModalAbilitySettings({label: label, ability: ability, score: value})
-        setIsModalOpen(true)
-    }
+        setModalAbilitySettings({label: label, ability: ability, score: value});
+        setIsModalOpen(true);
+    };
 
     return (
         <section className="text-icon">
@@ -92,7 +103,7 @@ function CharacterLayout(){
                         </div>
                         <div className="w-0.75 bg-icon m-1" />
                         <div className="-mt-2.5">
-                            <RoundedInput min={1} max={999} label={t('temporaryHP')} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("temporaryHp", changedState) }} />
+                            <RoundedInput min={0} max={999} label={t('temporaryHP')} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("temporaryHp", changedState) }} />
                             <div className="-mt-3.5">
                                 <RoundedInput min={character.currentHp} max={999} label={t('maximumHP')} value={character.maxHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("maxHp", changedState) }} />
                             </div>
@@ -109,7 +120,7 @@ function CharacterLayout(){
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('proficiencyBonus')}</h2>
                         <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
-                            <RoundedInput min={1} max={9} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
+                            <RoundedInput min={-10} max={9} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
                         </div>
                     </div>
                 </section>
@@ -125,4 +136,4 @@ function CharacterLayout(){
     )
 }
 
-export default CharacterLayout
+export default CharacterLayout;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-function useDebounce (value: string | number, delay: number) {
-    const [debounceValue, setDebounceValue] = useState<string | number>("")
+function useDebounce<TValue> (value: TValue, delay: number) {
+    const [debounceValue, setDebounceValue] = useState<TValue>()
     
     useEffect(()=>{
         const timeout = setTimeout(()=>{
