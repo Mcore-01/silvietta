@@ -32,7 +32,20 @@ function CharacterLayout(){
         }
         setLoading(true);
 
-        fetchCharacterAsync(id);
+        (async(id: string) =>{
+            try{
+                const result = await getCharacterById(id);
+                if(result)
+                    setCharacter(result);
+            }
+            catch(error){
+                console.error(error);
+            }
+            finally{
+                setLoading(false);
+            }
+        })(id);
+        
     }, [id]);
 
     useEffect(() => {
@@ -45,26 +58,12 @@ function CharacterLayout(){
                 try {
                     await editCharacter(debouncedCharacter);
                 } catch (error) {
-                    console.log(error); 
+                    console.error(error); 
                 }
             }
                 
         })()
     }, [debouncedCharacter]);
-
-    const fetchCharacterAsync = async(id: string) =>{
-        try{
-            const result = await getCharacterById(id);
-            if(result)
-                setCharacter(result);
-        }
-        catch(error){
-            console.log(error);
-        }
-        finally{
-            setLoading(false);
-        }
-    }
 
     if(loading) return (<Spinner />)
     if(!character) return (<NotFound />)
