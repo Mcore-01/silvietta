@@ -12,7 +12,8 @@ import NotFound from "../components/NotFound";
 import CharacterListHeader from "../components/Character/CharacterListHeader";
 import useDebounce from "../callbacks/useDebounce";
 import ModalAvatar from "../components/Character/ModalAvatar";
-import { CURRENT_HP_MIN, DODGE_MAX, DODGE_MIN, MAX_HP_MAX, PROFICIENCY_BONUS_MAX, PROFICIENCY_BONUS_MIN, PROTECTION_CLASS_MAX, PROTECTION_CLASS_MIN, SPEED_MAX, SPEED_MIN, TEMPORARY_HP_MAX, TEMPORARY_HP_MIN } from "../constants/StatLimist";
+import { CURRENT_HP_MIN, DODGE_MAX, DODGE_MIN, MAX_HP_MAX, PROFICIENCY_BONUS_MAX, PROFICIENCY_BONUS_MIN, 
+    PROTECTION_CLASS_MAX, PROTECTION_CLASS_MIN, SPEED_MAX, SPEED_MIN, TEMPORARY_HP_MAX, TEMPORARY_HP_MIN } from "../constants/StatLimits";
 
 function CharacterLayout(){
     const [character, setCharacter] = useState<Character>();
