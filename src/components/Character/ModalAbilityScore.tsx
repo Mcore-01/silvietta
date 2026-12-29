@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Ability } from "./Ability";
 import Modal from "../Modal";
 import SvgIcon from "../SvgIcon";
+import { ABILITY_MAX, ABILITY_MIN } from "../../constants/StatLimits";
+import { roll4d6DropLowest } from "../../utils/dice";
 
 interface ModalAbilityScoreProps {
     ability: Ability;
@@ -10,29 +12,30 @@ interface ModalAbilityScoreProps {
 }
 
 function ModalAbilityScore ({ability, onConfirm, onClose}: ModalAbilityScoreProps) {
-    const [score, setScore] = useState(ability.score)
-    const MIN = 0
-    const MAX = 30
+    const [score, setScore] = useState(ability.score);
 
     const handleClickDice = () =>{
-        const diceResult = Math.floor(Math.random() * 20) + 1
-        setScore(diceResult)
+        setScore(roll4d6DropLowest());
     }
 
     return (
         <Modal onClose={onClose} onConfirm={() => onConfirm(score)}>
             <div>{ability.label}</div>
-            <input type="text" value={score}
+            <input inputMode="numeric" type="text" value={score}
                 onChange={(e) => {
-                    e.target.value = e.target.value.replace(/\D/g, '')
-                    if(Number(e.target.value) < MIN)
-                        e.target.value = "0"
-                    if(Number(e.target.value) > MAX)
-                        e.target.value = "30"
-                    setScore(Number(e.target.value))
+                    const currentText = e.target.value.replace(/\D/g, '');
+                    if(Number(currentText) < ABILITY_MIN){
+                        setScore(ABILITY_MIN);
+                        return;
+                    }
+                    if(Number(currentText) > ABILITY_MAX){
+                        setScore(ABILITY_MAX);
+                        return;
+                    }
+                    setScore(Number(currentText));
                 }}/>
             
-            <button onClick={handleClickDice}>
+            <button type="button" onClick={handleClickDice}>
                 <SvgIcon src={`./icons/dice.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} />
             </button>
         </Modal>

@@ -16,3 +16,6 @@ export const SPEED_MAX = 999;
 
 export const PROFICIENCY_BONUS_MIN = 0;
 export const PROFICIENCY_BONUS_MAX = 9;
+
+export const ABILITY_MIN = 0;
+export const ABILITY_MAX = 30;
