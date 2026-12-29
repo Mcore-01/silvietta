@@ -20,8 +20,8 @@ function ModalAbilityScore ({ability, onConfirm, onClose}: ModalAbilityScoreProp
 
     return (
         <Modal title={ability.label} onClose={onClose} onConfirm={() => onConfirm(score)}>
-            <div className="flex gap-3 pb-3 pt-3">
-                <input inputMode="numeric" type="text" value={score} className="text-4xl"
+            <div className="w-full flex justify-between gap-3 pb-3 pt-3">
+                <input inputMode="numeric" type="text" value={score} className="text-4xl w-full"
                     onChange={(e) => {
                         const currentText = e.target.value.replace(/\D/g, '');
                         if(Number(currentText) < ABILITY_MIN){
