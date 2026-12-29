@@ -150,6 +150,7 @@ function CharacterLayout(){
             }
             {isModalAvatarOpen &&
                 <ModalAvatar 
+                    title={t('imageEditing')}
                     src={character.avatar} 
                     onClose={() => setIsModalAvatarOpen(false)}
                     onConfirm={(newSrc) => {

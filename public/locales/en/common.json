@@ -30,5 +30,6 @@
     "characterRegistry": "Character list",
     "characterImage": "Character Image",
     "save": "Save",
-    "insertLink": "Insert a link to the image"
+    "insertLink": "Insert a link to the image",
+    "imageEditing": "Image editing"
 }

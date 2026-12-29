@@ -19,25 +19,26 @@ function ModalAbilityScore ({ability, onConfirm, onClose}: ModalAbilityScoreProp
     }
 
     return (
-        <Modal onClose={onClose} onConfirm={() => onConfirm(score)}>
-            <div>{ability.label}</div>
-            <input inputMode="numeric" type="text" value={score}
-                onChange={(e) => {
-                    const currentText = e.target.value.replace(/\D/g, '');
-                    if(Number(currentText) < ABILITY_MIN){
-                        setScore(ABILITY_MIN);
-                        return;
-                    }
-                    if(Number(currentText) > ABILITY_MAX){
-                        setScore(ABILITY_MAX);
-                        return;
-                    }
-                    setScore(Number(currentText));
-                }}/>
-            
-            <button type="button" onClick={handleClickDice}>
-                <SvgIcon src={`./icons/dice.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} />
-            </button>
+        <Modal title={ability.label} onClose={onClose} onConfirm={() => onConfirm(score)}>
+            <div className="flex gap-3 pb-3 pt-3">
+                <input inputMode="numeric" type="text" value={score} className="text-4xl"
+                    onChange={(e) => {
+                        const currentText = e.target.value.replace(/\D/g, '');
+                        if(Number(currentText) < ABILITY_MIN){
+                            setScore(ABILITY_MIN);
+                            return;
+                        }
+                        if(Number(currentText) > ABILITY_MAX){
+                            setScore(ABILITY_MAX);
+                            return;
+                        }
+                        setScore(Number(currentText));
+                    }}/>
+                
+                <button type="button" onClick={handleClickDice} className="flex items-center ">
+                    <SvgIcon src={`./icons/dice.svg`} className={`w-15 h-15 bg-icon cursor-pointer hover:bg-hover`} />
+                </button>
+            </div>
         </Modal>
     )
 }
