@@ -7,81 +7,116 @@ import { useNavigate } from "react-router-dom"
 import SvgIcon from "../components/SvgIcon"
 
 function CharacterRegistryLayout(){
-    const [characters, setCharacters] = useState<Character[]>([])
-    const [editingCharacter, setEditingCharacter] = useState<Character | null>()
-    const {t} = useTranslation()
-    const navigate = useNavigate()
-    const handleDelete = async(id: string) => {
-        const newCharacters = characters.filter(character => character.id !== id)
-        setCharacters(newCharacters)
-        if(id === getSelectedCharacter()){
-            deleteSelectedCharacter()
+    const [characters, setCharacters] = useState<Character[]>([]);
+    const [editingCharacter, setEditingCharacter] = useState<Character | null>(null);
+    const {t} = useTranslation();
+    const navigate = useNavigate();
+
+    const handleCreateCharacter = async() => {
+        try {
+            const createdCharacter = await createCharacter();
+            setCharacters(prev => [...prev, createdCharacter]);    
+        } 
+        catch (error) {
+            console.error(error);    
         }
-        await deleteCharacter(id)
-    }
-    const handleNotes = (id: string) => {
-        const currentCharacter = characters.find((character) => character.id === id)
-        if(currentCharacter){
-            setEditingCharacter(currentCharacter)
+    };
+
+    const handleDeleteCharacter = async(id: string) => {
+        if (!window.confirm('Удалить персонажа?')) {
+            return;
+        }
+        
+        try {
+            setCharacters(prev => prev.filter(character => character.id !== id));
+
+            if(id === getSelectedCharacter()){
+                deleteSelectedCharacter();
+            }
+            await deleteCharacter(id);    
+        } 
+        catch (error) {
+            console.error(error);    
+        }
+    };
+
+    const handleToggleCharacterNote = (characterId: string) => {
+        if(editingCharacter && editingCharacter.id === characterId){
+            setEditingCharacter(null);
+            return;
+        } 
+
+        const currentCharacter = characters.find((character) => character.id === characterId);
+        if(!currentCharacter){
+            return;
+        }
+        setEditingCharacter(currentCharacter);
+    };
+
+    const handleChangeNote = async() =>{
+        if(!editingCharacter){
+            return;
         }
 
-        if(editingCharacter && editingCharacter.id === id){
-            setEditingCharacter(null)
-            return
+        try {
+            setCharacters(prev  => 
+                prev.map(character => character.id === editingCharacter.id ? editingCharacter :  character)
+            );
+            await editCharacter(editingCharacter);
         } 
-    }
-    const handleChangeNotes = async() =>{
-        await editCharacter(editingCharacter!)
-        const res = await getAllCharacter()
-        setCharacters(res)
-    }
-    const handleCreate = async() => {
-        const createdCharacter = await createCharacter()
-        const newCharacters = [... characters]
-        newCharacters.push(createdCharacter)
-        setCharacters(newCharacters)
-    }
+        catch (error) {
+            console.error(error);
+        }
+    };
+
     const handleOpenCharacter = (id: string) => {
-        setSelectedCharacter(id)
-        navigate(`/cha-list/${id}`)
-    }
+        setSelectedCharacter(id);
+        navigate(`/cha-list/${id}`);
+    };
 
     useEffect(()=>{
         (async() => {
-            const res = await getAllCharacter()
-            setCharacters(res)
-        })()
-    }, [])
+            try {
+                const res = await getAllCharacter();
+                setCharacters(res);
+            } 
+            catch (error) {
+                console.error(error);      
+            }
+        })();
+    }, []);
 
     return (
         <section className="h-full flex flex-col gap-2 bg-background-sec p-2 ">
             <h1 className="bg-background-sec text-center text-5xl pb-2">{t('characterRegistry')}</h1>
             <ul className="flex flex-col gap-3 text-fg-primary bg-background-sec">
                 {characters.map((character) => (
-                    <li key={character.id} className="flex flex-col gap-2" onClick={(e) => {if(e.target === e.currentTarget) handleOpenCharacter(character.id)}}>
-                        <div className="flex gap-1 justify-between bg-background p-2 cursor-pointer">
+                    <li key={character.id} className="flex flex-col gap-2">
+                        <div className="flex gap-1 justify-between bg-background p-2 cursor-pointer" onClick={(e) => {if(e.target === e.currentTarget) handleOpenCharacter(character.id)}}>
                             <div className="flex gap-2 justify-center items-center" onClick={() => handleOpenCharacter(character.id)}>
                                 <div className="w-2.5 h-full border border-icon bg-background-sec"></div>
                                 <h2 className="text-3xl">{character.name === "" ? t('unnamed') : character.name}</h2>  
                             </div>  
                             <div className="flex gap-2">
-                                <button type="button" onClick={() => handleDelete(character.id)}>
+                                <button type="button" onClick={() => handleDeleteCharacter(character.id)}>
                                     <SvgIcon src={`./icons/bucket.svg`} className={`w-8 h-8 bg-icon cursor-pointer`} />
                                 </button>
-                                <button type="button" onClick={() => handleNotes(character.id)}>
+                                <button type="button" onClick={() => handleToggleCharacterNote(character.id)}>
                                     {editingCharacter?.id === character.id ? <SvgIcon src={`./icons/arrow_bot.svg`} className={`w-9 h-9 bg-icon cursor-pointer`} /> :
                                     <SvgIcon src={`./icons/arrow_top.svg`} className={`w-9 h-9 bg-icon cursor-pointer`} />}
                                 </button>
                             </div>
                         </div>
-                        <textarea className={`${editingCharacter?.id === character.id ? "block" : "hidden"} w-full bg-background text-[20px] pl-1 pr-1`} 
-                            value={editingCharacter?.notes}
-                            onChange={(e) => {setEditingCharacter({... editingCharacter!, notes: e.target.value})}} 
-                            onBlur={handleChangeNotes} />
+                        {editingCharacter && editingCharacter.id === character.id &&
+                            <textarea className="w-full bg-background text-[20px] pl-1 pr-1" 
+                            value={editingCharacter.notes}
+                            onChange={(e) => {setEditingCharacter({... editingCharacter, notes: e.target.value})}} 
+                            onBlur={handleChangeNote} />
+                        }
                     </li>))
                 }
             </ul>
-            <button type="button" onClick={handleCreate} className="flex justify-between items-center text-3xl p-2 bg-background cursor-pointer">
+            <button type="button" onClick={handleCreateCharacter} className="flex justify-between items-center text-3xl p-2 bg-background cursor-pointer">
                 <span className="text-muted">{t("createCharacter")}</span>
                 <SvgIcon src={`./icons/add.svg`} className={`w-8 h-8 bg-muted cursor-pointer`} />
             </button>
@@ -89,4 +124,4 @@ function CharacterRegistryLayout(){
     )
 }
 
-export default CharacterRegistryLayout
+export default CharacterRegistryLayout;

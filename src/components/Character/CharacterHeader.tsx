@@ -17,7 +17,7 @@ function CharacterHeader({characterName, onChangeName}: CharacterHeaderProps){
     return(
         <header className="grid grid-cols-[100px_1fr_100px] grid-rows-1 w-full bg-background-sec">
             <button type="button" className="flex justify-start items-center" onClick={handleOpenCharacterRegistry}>
-                <SvgIcon src={`./icons/menu.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} />
+                <SvgIcon src={`./icons/menu.svg`} className={`w-20 h-10 bg-icon cursor-pointer hover:bg-hover`} />
             </button>
             <input className="text-center text-4xl md:text-5xl p-1 focus:outline-none border-b border-background-sec focus:border-icon" 
                 value={characterName} 
