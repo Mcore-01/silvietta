@@ -34,5 +34,9 @@
     "imageEditing": "Редактирование изображения",
     "deleteCharacterQuestion": "Удалить персонажа?",
     "mainPage": "Главное меню",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "characterLoadingError": {
+        "title": "Ошибка загрузки персонажа",
+        "description": "Не удалось загрузить персонажа"
+    }
 }

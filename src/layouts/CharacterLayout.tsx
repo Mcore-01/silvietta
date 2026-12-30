@@ -14,6 +14,7 @@ import useDebounce from "../callbacks/useDebounce";
 import ModalAvatar from "../components/Character/ModalAvatar";
 import { CURRENT_HP_MIN, DODGE_MAX, DODGE_MIN, MAX_HP_MAX, PROFICIENCY_BONUS_MAX, PROFICIENCY_BONUS_MIN, 
     PROTECTION_CLASS_MAX, PROTECTION_CLASS_MIN, SPEED_MAX, SPEED_MIN, TEMPORARY_HP_MAX, TEMPORARY_HP_MIN } from "../constants/StatLimits";
+import { useNotify } from "../providers/NotificationProvider";
 
 function CharacterLayout(){
     const [character, setCharacter] = useState<Character>();
@@ -22,6 +23,7 @@ function CharacterLayout(){
     const [isModalAvatarOpen, setIsModalAvatarOpen] = useState(false);
     const { id } = useParams<'id'>();
     const { t } = useTranslation();
+    const { notify } = useNotify();
     const debouncedCharacter = useDebounce(character, 500);
     const isFirst = useRef(true);
 
@@ -40,6 +42,7 @@ function CharacterLayout(){
             }
             catch(error){
                 console.error(error);
+                notify({title: t('characterLoadingError.title'), description: t('characterLoadingError.description')});
             }
             finally{
                 setLoading(false);
