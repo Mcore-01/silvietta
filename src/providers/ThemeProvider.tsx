@@ -2,10 +2,12 @@ import { createContext, useContext, useEffect, useState, type Dispatch, type Rea
 interface ThemeProviderType{
     isDarkTheme: boolean;
     setIsDarkTheme: Dispatch<SetStateAction<boolean>>
-}
+};
+
 interface ThemeProviderProps{
     children: ReactNode;
-}
+};
+
 const ThemeContext = createContext<ThemeProviderType | undefined>(undefined)
 export function ThemeProvider({children}: ThemeProviderProps){
     const [isDarkTheme, setIsDarkTheme] = useState(() => localStorage.getItem('theme') === 'dark')
@@ -28,8 +30,9 @@ export function ThemeProvider({children}: ThemeProviderProps){
 }
 
 export function useTheme() : ThemeProviderType{
-    const context = useContext(ThemeContext)
+    const context = useContext(ThemeContext);
     if(context === undefined)
-        throw new Error('Dont call useTheme outside of a <ThemeProvider>')
-    return context
+        throw new Error('Dont call useTheme outside of a <ThemeProvider>');
+    
+    return context;
 }

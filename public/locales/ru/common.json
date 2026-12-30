@@ -31,5 +31,8 @@
     "characterImage": "Изображение персонажа",
     "save": "Сохранить",
     "insertLink": "Вставьте ссылку на изображение",
-    "imageEditing": "Редактирование изображения"
+    "imageEditing": "Редактирование изображения",
+    "deleteCharacterQuestion": "Удалить персонажа?",
+    "mainPage": "Главное меню",
+    "settings": "Настройки"
 }

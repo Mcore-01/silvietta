@@ -31,5 +31,8 @@
     "characterImage": "Character Image",
     "save": "Save",
     "insertLink": "Insert a link to the image",
-    "imageEditing": "Image editing"
+    "imageEditing": "Image editing",
+    "deleteCharacterQuestion": "Delete character?",
+    "mainPage": "Main menu",
+    "settings": "Settings"
 }

@@ -5,12 +5,14 @@ import { deleteSelectedCharacter, getSelectedCharacter, setSelectedCharacter } f
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 import SvgIcon from "../components/SvgIcon"
+import { useConfirm } from "../providers/ConfirmProvider"
 
 function CharacterRegistryLayout(){
     const [characters, setCharacters] = useState<Character[]>([]);
     const [editingCharacter, setEditingCharacter] = useState<Character | null>(null);
     const {t} = useTranslation();
     const navigate = useNavigate();
+    const {confirm} = useConfirm();
 
     const handleCreateCharacter = async() => {
         try {
@@ -23,7 +25,7 @@ function CharacterRegistryLayout(){
     };
 
     const handleDeleteCharacter = async(id: string) => {
-        if (!window.confirm('Удалить персонажа?')) {
+        if (!await confirm(t('deleteCharacterQuestion'))) {
             return;
         }
         

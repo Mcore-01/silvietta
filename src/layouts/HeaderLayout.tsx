@@ -2,7 +2,7 @@ import SvgIcon from '../components/SvgIcon'
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../providers/ThemeProvider';
 function HeaderLayout(){
-    const {isDarkTheme, setIsDarkTheme} = useTheme()
+    const {isDarkTheme, setIsDarkTheme} = useTheme();
     const { t, i18n } = useTranslation('common');
 
     const toggleLanguage = () => {
@@ -12,8 +12,8 @@ function HeaderLayout(){
     };
 
     return (
-        <header className="flex justify-between">
-            <section className="flex gap-10">
+        <header className="flex justify-between bg-background-sec pt-2">
+            <section className="flex gap-10 pl-3">
                 <SvgIcon src={`./brand_mark.svg`} className={`w-20 bg-icon`} />
                 <h1 className="text-5xl">{t('project')}</h1>
             </section>
