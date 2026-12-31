@@ -34,6 +34,7 @@
     "imageEditing": "Image editing",
     "deleteCharacterQuestion": "Delete character?",
     "mainPage": "Main menu",
+    "diceRolls": "Dice rolls",
     "settings": "Settings",
     "characterLoadingError": {
         "title": "Character loading error",

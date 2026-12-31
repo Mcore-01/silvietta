@@ -34,6 +34,7 @@
     "imageEditing": "Редактирование изображения",
     "deleteCharacterQuestion": "Удалить персонажа?",
     "mainPage": "Главное меню",
+    "diceRolls": "Броски",
     "settings": "Настройки",
     "characterLoadingError": {
         "title": "Ошибка загрузки персонажа",
