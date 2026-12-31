@@ -18,7 +18,7 @@ function App() {
     return (
         <ThemeProvider>
             <NotificationProvider>
-                <div className='flex flex-col h-lvh bg-background text-fg-primary'>
+                <div className='flex flex-col h-lvh bg-bg-primary text-fg-primary'>
                     <div className="flex flex-col h-175 w-210 self-center">
                         <ConfirmProvider>
                             <MemoryRouter initialEntries={[initialPath]}>

@@ -45,7 +45,7 @@ export function ConfirmProvider ({children}: ConfirmProviderProps) {
             {children}
             {request &&
                 <Modal onClose={handleOnClose} onConfirm={handleOnConfirm}>
-                    <div className="text-icon text-5xl">{request.title}</div>
+                    <div className="text-color-primary text-5xl">{request.title}</div>
                 </Modal>
             }
         </ConfirmContext.Provider>

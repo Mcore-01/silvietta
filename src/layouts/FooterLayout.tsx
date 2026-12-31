@@ -10,16 +10,16 @@ const FooterLayout = () => {
     const navigate = useNavigate();
 
     return (
-        <section className="bg-background-sec p-2">
-            <div className="flex justify-between bg-roundedinput p-2">
+        <section className="bg-bg-secondary p-2">
+            <div className="flex justify-between bg-bg-tertiary p-2">
                 <button type="button" onClick={() => navigate("/")}
-                        className="bg-background-sec text-icon text-3xl border border-icon pl-2 pr-2 cursor-pointer">
+                        className="bg-bg-secondary text-color-primary text-3xl border border-color-primary pl-2 pr-2 cursor-pointer">
                     {t('mainPage')}
                 </button>
                 <div>
                     <button type="button" onClick={() => setIsModalSettingOpen(true)}
-                        className="bg-background-sec flex border border-icon p-1">
-                        <SvgIcon src={`./icons/setting.svg`} className={`w-10 h-10 bg-icon cursor-pointer`} />
+                        className="bg-bg-secondary flex border border-color-primary p-1">
+                        <SvgIcon src={`./icons/setting.svg`} className={`w-10 h-10 bg-color-primary cursor-pointer`} />
                     </button>
                 </div>
             </div>

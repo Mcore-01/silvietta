@@ -36,7 +36,7 @@ function ModalAbilityScore ({ability, onConfirm, onClose}: ModalAbilityScoreProp
                     }}/>
                 
                 <button type="button" onClick={handleClickDice} className="flex items-center ">
-                    <SvgIcon src={`./icons/dice.svg`} className={`w-15 h-15 bg-icon cursor-pointer hover:bg-hover`} />
+                    <SvgIcon src={`./icons/dice.svg`} className={`w-15 h-15 bg-color-primary cursor-pointer hover:bg-hover`} />
                 </button>
             </div>
         </Modal>

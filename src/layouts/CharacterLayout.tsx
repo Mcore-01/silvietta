@@ -84,9 +84,9 @@ function CharacterLayout(){
     };
 
     return (
-        <section className="text-icon">
+        <section className="text-color-primary">
             <CharacterHeader characterName={character.name} onChangeName={(newName) => handleChangeProperty('name', newName)} />
-            <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-background-sec p-2">
+            <div className="grid grid-cols-[6.5fr_3.5fr] gap-4 bg-bg-secondary p-2">
                 <div className="grid grid-cols-3 gap-x-5 gap-y-3">
                     <AbilityScore ability={t('dexterity')} score={character.dexterity} onClick={() => handleClickAbility('dexterity', character.dexterity, t('dexterity'))}/>
                     <AbilityScore ability={t('strength')} score={character.strength} onClick={() => handleClickAbility('strength', character.strength, t('strength'))}/>
@@ -96,28 +96,28 @@ function CharacterLayout(){
                     <AbilityScore ability={t('charisma')} score={character.charisma} onClick={() => handleClickAbility('charisma', character.charisma, t('charisma'))}/>
                 </div>
                 <button type="button" onClick={() => setIsModalAvatarOpen(true)}>
-                    <img src={character.avatar || undefined} alt={t('characterImage')} className="h-full border border-icon flex justify-center items-center"/>
+                    <img src={character.avatar || undefined} alt={t('characterImage')} className="h-full border border-color-primary flex justify-center items-center"/>
                 </button>
             </div>
-            <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-background-sec p-2">
+            <div className="grid grid-cols-3 grid-rows-1 gap-3 bg-bg-secondary p-2">
                 <section className="flex flex-col gap-2">
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('dodgeAndDefense')}</h2>
                     <div className="flex gap-2 h-full">
-                        <div className="flex rounded-bl-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-roundedinput">
+                        <div className="flex rounded-bl-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-bg-tertiary">
                             <RoundedInput min={DODGE_MIN} max={DODGE_MAX} label={t('dodge')} value={character.dodge} onChange={(changedState) => {handleChangeProperty("dodge", changedState)}} />
                         </div>
-                        <div className="flex rounded-br-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-roundedinput">
+                        <div className="flex rounded-br-2xl border border-stats-border overflow-hidden p-1 pt-0 bg-bg-tertiary">
                             <RoundedInput min={PROTECTION_CLASS_MIN} max={PROTECTION_CLASS_MAX} label={t('armorClass')} value={character.protectionClass} onChange={(changedState) => {handleChangeProperty("protectionClass", changedState)}} />
                         </div>
                     </div>
                 </section>
                 <section className="flex flex-col gap-2">
                     <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('health')}</h2>
-                    <div className="flex rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 pt-0 bg-roundedinput">
+                    <div className="flex rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 pt-0 bg-bg-tertiary">
                         <div className="flex -mt-2.5">
                             <RoundedInput min={CURRENT_HP_MIN} max={character.maxHp} label={t('currentHP')} value={character.currentHp} onChange={(changedState) => { handleChangeProperty("currentHp", changedState) }} />
                         </div>
-                        <div className="w-0.75 bg-icon m-1" />
+                        <div className="w-0.75 bg-color-primary m-1" />
                         <div className="-mt-2.5">
                             <RoundedInput min={TEMPORARY_HP_MIN} max={TEMPORARY_HP_MAX} label={t('temporaryHP')} value={character.temporaryHp} reverseRoundedAngle onChange={(changedState) => { handleChangeProperty("temporaryHp", changedState) }} />
                             <div className="-mt-3.5">
@@ -129,13 +129,13 @@ function CharacterLayout(){
                 <section className="flex gap-2">
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('speed')}</h2>
-                        <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
+                        <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-bg-tertiary">
                             <RoundedInput min={SPEED_MIN} max={SPEED_MAX} value={character.speed} onChange={(changedState) => { handleChangeProperty("speed", changedState) }} />
                         </div>
                     </div>
                     <div className="flex flex-col gap-2">
                         <h2 className="text-center text-fg-title text-base sm:text-lg md:text-2xl lg:text-3xl bg-bg-title rounded-tl-lg rounded-tr-lg">{t('proficiencyBonus')}</h2>
-                        <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-roundedinput">
+                        <div className="flex h-full rounded-bl-2xl rounded-br-2xl overflow-hidden border border-stats-border p-1 bg-bg-tertiary">
                             <RoundedInput min={PROFICIENCY_BONUS_MIN} max={PROFICIENCY_BONUS_MAX} withPlus value={character.proficiencyBonus} onChange={(changedState) => { handleChangeProperty("proficiencyBonus", changedState) }} />
                         </div>
                     </div>

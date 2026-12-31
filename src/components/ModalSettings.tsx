@@ -21,11 +21,11 @@ const ModalSettings = ({onConfirm, onClose}: ModalSettingsProps) => {
         <Modal title={t('settings')} onClose={onClose} onConfirm={() => onConfirm()}>
             <div>
                 <button onClick={toggleLanguage}>
-                    <SvgIcon src={`./icons/assistant_photo.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} />
+                    <SvgIcon src={`./icons/assistant_photo.svg`} className={`w-20 h-10 bg-color-primary cursor-pointer`} />
                 </button>
                 <button className="text-5xl" onClick={() => setIsDarkTheme(!isDarkTheme)}>
-                    {isDarkTheme ? <SvgIcon src={`./icons/sun.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} /> :
-                        <SvgIcon src={`./icons/moon.svg`} className={`w-20 h-10 bg-icon cursor-pointer`} />}
+                    {isDarkTheme ? <SvgIcon src={`./icons/sun.svg`} className={`w-20 h-10 bg-color-primary cursor-pointer`} /> :
+                        <SvgIcon src={`./icons/moon.svg`} className={`w-20 h-10 bg-color-primary cursor-pointer`} />}
                 </button>
             </div>
         </Modal>
