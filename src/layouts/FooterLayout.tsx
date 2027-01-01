@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import SvgIcon from "../components/SvgIcon";
 import { useNavigate } from "react-router-dom";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ModalSettings from "../components/ModalSettings";
 import ChamferedButton from "../components/ChamferedButton";
 import DicePanel from "../components/Dice/DicePanel";
@@ -13,13 +13,29 @@ const FooterLayout = () => {
     const navigate = useNavigate();
     const timeout = useRef<number | null>(null)
 
+    useEffect(() => {
+        return () => {
+            if (timeout.current){
+                clearTimeout(timeout.current);
+            }
+        }
+    }, []);
+
     const handleMouseEnter = () =>{
-        if (timeout.current)
+        if (timeout.current){
             clearTimeout(timeout.current);
+            timeout.current = null;
+        }    
     };
 
     const handleMouseLeave = () =>{
-        timeout.current = setTimeout(() => setIsDicePanelOpen(false), 500);
+        if(timeout.current)
+            clearTimeout(timeout.current);
+
+        timeout.current = setTimeout(() => {
+            setIsDicePanelOpen(false);
+            timeout.current = null;
+        }, 500);
     };
 
     return (
