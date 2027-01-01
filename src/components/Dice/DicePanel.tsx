@@ -2,6 +2,7 @@ import { useState } from "react";
 import IconButton from "../IconButton";
 import SvgIcon from "../SvgIcon";
 import { rollDice } from "../../utils/dice";
+import OBR from "@owlbear-rodeo/sdk";
 
 interface Dice{
     count: number;
@@ -29,6 +30,7 @@ const DicePanel = () => {
         const dicesRolls = dicesOrdered.map(dice => rollDice(dice.count, dice.sides).reduce((amount, current) => amount + current, 0));
         console.log(dicesRolls);
         console.log(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus);
+        OBR.notification.show(String(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus));
     };
 
     return (
