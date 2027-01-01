@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 interface ChamferedButtonProps{
     children: ReactNode;
     cut: 'left' | 'right' | 'both';
-    onClick: () => void;
+    onClick?: () => void;
+    onMouseEnter?: () => void;
 };
 
-const ChamferedButton = ({children, cut, onClick}: ChamferedButtonProps) => {
+const ChamferedButton = ({children, cut, onClick, onMouseEnter}: ChamferedButtonProps) => {
     function setOffset() {
         if(cut === 'right')
             return '-ml-3';
@@ -16,7 +17,7 @@ const ChamferedButton = ({children, cut, onClick}: ChamferedButtonProps) => {
     }
     
     return (
-        <button className="flex relative overflow-hidden bg-bg-secondary h-12" onClick={onClick}>   
+        <button className="flex relative overflow-hidden bg-bg-secondary h-12" onClick={onClick} onMouseEnter={onMouseEnter}>   
             {(cut === 'left' || cut === 'both') &&
                 <div className="absolute -top-10 -left-2.5 h-30 w-4.25 bg-bg-tertiary -rotate-17 border-l border-r border-color-primary z-10" onClick={(e) => e.stopPropagation()}></div>
             }

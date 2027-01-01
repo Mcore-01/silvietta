@@ -4,14 +4,19 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ModalSettings from "../components/ModalSettings";
 import ChamferedButton from "../components/ChamferedButton";
+import DicePanel from "../components/Dice/DicePanel";
 
 const FooterLayout = () => {
     const [isModalSettingOpen, setIsModalSettingOpen] = useState(false);
+    const [isDicePanelOpen, setIsDicePanelOpen] = useState(false);
     const {t} = useTranslation();
     const navigate = useNavigate();
 
     return (
-        <section className="bg-bg-secondary p-2">
+        <section className="fixed bottom-0 w-210 bg-bg-secondary p-2">  
+            <div hidden={!isDicePanelOpen} className="flex justify-end pb-2">
+                <DicePanel onMouseLeave={()=> setIsDicePanelOpen(false)}/>
+            </div> 
             <div className="flex justify-between bg-bg-tertiary p-2">
                 <ChamferedButton onClick={() => navigate("/")} cut="right">
                     <div className="w-50 text-color-primary">
@@ -19,7 +24,7 @@ const FooterLayout = () => {
                     </div>
                 </ChamferedButton>
                 <div className="flex">
-                    <ChamferedButton onClick={() => console.log("dice rolls clicked")} cut="right">
+                    <ChamferedButton onMouseEnter={() => setIsDicePanelOpen(true)} cut="both">
                         <div className="w-40 text-color-primary">
                             {t('diceRolls')}
                         </div>
@@ -33,7 +38,7 @@ const FooterLayout = () => {
             </div>
             {isModalSettingOpen &&
                 <ModalSettings onClose={() => setIsModalSettingOpen(false)} onConfirm={() => setIsModalSettingOpen(false)}/>
-            }
+            }           
         </section>
     )
 }

@@ -30,7 +30,7 @@ export function NotificationProvider({children}: NotificationProviderProps) {
         <NotificationContext.Provider value={{notify}}>
             <div>
                 {children}
-                {notifications.length &&
+                {notifications.length === 0 &&
                     <ul className="fixed bottom-0 right-0">
                         {notifications.map(notification => (
                             <li className="flex justify-between w-100 text-color-primary pr-2 mt-1 mr-1 bg-bg-secondary">
