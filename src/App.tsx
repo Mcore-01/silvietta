@@ -8,12 +8,22 @@ import { ThemeProvider } from "./providers/ThemeProvider"
 import { ConfirmProvider } from "./providers/ConfirmProvider"
 import FooterLayout from "./layouts/FooterLayout"
 import { NotificationProvider } from "./providers/NotificationProvider"
+import OBR from "@owlbear-rodeo/sdk"
+import { useEffect } from "react"
 
 function App() {
     const initialPath = (() =>{
-        const id = getSelectedCharacter()
-        return id ? `/cha-list/${id}` : ""
-    })()
+        const id = getSelectedCharacter();
+        return id ? `/cha-list/${id}` : "";
+    })();
+
+    useEffect(() => {
+        const unsubcribe = OBR.broadcast.onMessage("silvietta-ext", (event) => {
+            console.log(event);
+        })
+    
+        return unsubcribe;
+    }, []);
 
     return (
         <ThemeProvider>
