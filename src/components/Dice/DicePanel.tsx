@@ -3,15 +3,12 @@ import IconButton from "../IconButton";
 import SvgIcon from "../SvgIcon";
 import { rollDice } from "../../utils/dice";
 
-interface DicePanelProps{
-    onMouseLeave: () => void;
-};
 interface Dice{
     count: number;
     sides: number;
 };
 
-const DicePanel = ({onMouseLeave}: DicePanelProps) => {
+const DicePanel = () => {
     const [bonus, setBonus] = useState(0);
     const [dices, setDices] = useState<Dice[]>([]);
 
@@ -35,7 +32,7 @@ const DicePanel = ({onMouseLeave}: DicePanelProps) => {
     };
 
     return (
-        <div className="grid grid-cols-5 grid-rows-2 gap-x-1 gap-y-1 w-80" onMouseLeave={onMouseLeave}>
+        <div className="grid grid-cols-5 grid-rows-2 gap-x-1 gap-y-1 w-80">
             <IconButton src="./icons/dice/1d2.svg" onClick={() => handleClickDice(2)} />
             <IconButton src="./icons/dice/1d4.svg" onClick={() => handleClickDice(4)} />
             <IconButton src="./icons/dice/1d6.svg" onClick={() => handleClickDice(6)} />

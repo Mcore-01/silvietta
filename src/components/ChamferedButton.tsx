@@ -5,9 +5,10 @@ interface ChamferedButtonProps{
     cut: 'left' | 'right' | 'both';
     onClick?: () => void;
     onMouseEnter?: () => void;
+    onMouseLeave?: () => void;
 };
 
-const ChamferedButton = ({children, cut, onClick, onMouseEnter}: ChamferedButtonProps) => {
+const ChamferedButton = ({children, cut, onClick, onMouseEnter, onMouseLeave}: ChamferedButtonProps) => {
     function setOffset() {
         if(cut === 'right')
             return '-ml-3';
@@ -17,7 +18,7 @@ const ChamferedButton = ({children, cut, onClick, onMouseEnter}: ChamferedButton
     }
     
     return (
-        <button className="flex relative overflow-hidden bg-bg-secondary h-12" onClick={onClick} onMouseEnter={onMouseEnter}>   
+        <button className="flex relative overflow-hidden bg-bg-secondary h-12" onClick={onClick} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>   
             {(cut === 'left' || cut === 'both') &&
                 <div className="absolute -top-10 -left-2.5 h-30 w-4.25 bg-bg-tertiary -rotate-17 border-l border-r border-color-primary z-10" onClick={(e) => e.stopPropagation()}></div>
             }
