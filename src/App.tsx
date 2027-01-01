@@ -18,6 +18,10 @@ function App() {
     })();
 
     useEffect(() => {
+        if(import.meta.env.DEV){
+            return;
+        }
+        
         const unsubcribe = OBR.broadcast.onMessage("silvietta-ext", (event) => {
             console.log(event);
         })

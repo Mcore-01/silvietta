@@ -30,6 +30,10 @@ const DicePanel = () => {
         const dicesRolls = dicesOrdered.map(dice => rollDice(dice.count, dice.sides).reduce((amount, current) => amount + current, 0));
         console.log(dicesRolls);
         console.log(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus);
+        if(import.meta.env.DEV){
+            return;
+        }
+        
         OBR.broadcast.sendMessage("silvietta-ext", String(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus), { destination: "ALL" });
     };
 
