@@ -39,5 +39,7 @@
     "characterLoadingError": {
         "title": "Character loading error",
         "description": "Failed to load character"
-    }
+    },
+    "resultDice": "Result dice",
+    "rollFormula" : "//Roll formula: {{formula}}"
 }

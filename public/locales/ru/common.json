@@ -39,5 +39,7 @@
     "characterLoadingError": {
         "title": "Ошибка загрузки персонажа",
         "description": "Не удалось загрузить персонажа"
-    }
+    },
+    "resultDice": "Результат броска",
+    "rollFormula" : "//Формула броска: {{formula}}"
 }

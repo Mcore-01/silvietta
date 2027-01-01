@@ -3,6 +3,7 @@ import IconButton from "../IconButton";
 import SvgIcon from "../SvgIcon";
 import { rollDice } from "../../utils/dice";
 import OBR from "@owlbear-rodeo/sdk";
+import type { NotificationDice } from "../../models/NotificationDice";
 
 interface Dice{
     count: number;
@@ -30,11 +31,16 @@ const DicePanel = () => {
         const dicesRolls = dicesOrdered.map(dice => rollDice(dice.count, dice.sides).reduce((amount, current) => amount + current, 0));
         console.log(dicesRolls);
         console.log(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus);
+        const merged = dicesOrdered.map((dice, i) => 
+            `${dice.count}:${dice.sides} (${dicesRolls[i]})`)
+            .join(' ');
+        const formulaRolls = `${merged} ${bonus !== 0 ? `+ ${bonus}`: ''}`;
         if(import.meta.env.DEV){
             return;
         }
-        
-        OBR.broadcast.sendMessage("silvietta-ext", String(dicesRolls.reduce((amount, current) => amount + current, 0) + bonus), { destination: "ALL" });
+
+        const notification: NotificationDice = {title: 'resultDice', rollResult: dicesRolls.reduce((amount, current) => amount + current, 0) + bonus, rollFormula: formulaRolls}
+        OBR.broadcast.sendMessage("silvietta-ext", notification, { destination: "ALL" });
     };
 
     return (

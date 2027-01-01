@@ -10,7 +10,7 @@ interface ModalProps{
 
 function Modal({title, children, onConfirm, onClose}: ModalProps){
     return(
-        <div className="fixed inset-0 bg-black/80 z-10 flex flex-col gap-1 justify-center items-center" onClick={(e) => {if(e.target === e.currentTarget) onClose()}}>
+        <div className="fixed inset-0 bg-black/80 z-999 flex flex-col gap-1 justify-center items-center" onClick={(e) => {if(e.target === e.currentTarget) onClose()}}>
             <div className="w-200 h-fit bg-bg-primary p-4 rounded-lg">
                 {title &&
                     <h2 className="text-4xl">{title}</h2>
