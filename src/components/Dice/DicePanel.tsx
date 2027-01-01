@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import IconButton from "../IconButton";
 import SvgIcon from "../SvgIcon";
 import { rollDice } from "../../utils/dice";
