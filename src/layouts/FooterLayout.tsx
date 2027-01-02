@@ -39,7 +39,7 @@ const FooterLayout = () => {
     };
 
     return (
-        <section className="fixed bottom-0 w-210 bg-bg-secondary p-2">  
+        <section className="fixed bottom-0 w-210 bg-bg-secondary p-2 z-999">  
             <div hidden={!isDicePanelOpen} className="flex justify-end pb-2" onMouseEnter={handleMouseEnter} onMouseLeave={()=> setIsDicePanelOpen(false)}>
                 <DicePanel />
             </div> 
